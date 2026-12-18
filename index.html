@@ -111,9 +111,9 @@ const P=[
 const $=id=>document.getElementById(id);
 let lang=(navigator.language||"").startsWith("da")?"da":"en";
 let cur="raw",stages=P[0].st,manual=false;
+const SEL={otype:"calm",rtype:"light",xtype:"forest"};
 const S={...P[0].s,nature:0,...SEL};
 const keys=["ocean","rain","noise","pad","bin","carrier","delta","tuning","breath","nature"];
-const SEL={otype:"calm",rtype:"light",xtype:"forest"};
 try{const sv=JSON.parse(localStorage.getItem("henzen")||"null");if(sv){Object.assign(S,sv.S||{});cur=sv.cur||cur;lang=sv.lang||lang;}}catch(e){}
 const saved=()=>{try{localStorage.setItem("henzen",JSON.stringify({S,cur,lang}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S,cur,lang}));

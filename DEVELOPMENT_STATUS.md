@@ -1,8 +1,12 @@
 # Development status
 
+## 0.1.4 – fix (2026-12-19)
+- 0.1.2/0.1.3 did not start: `SEL` was used before it was declared → script stopped at load, page showed no texts and nothing reacted (found by the owner, 00:36). Fixed.
+- **Now tested in headless Chrome (Playwright):** load without errors; play; every ocean, rain and nature type switched while playing; all presets; frequency pickers; language switch; stop. Not yet listened to by a person.
+
 ## 0.1.3 – go nuts (2026-12-19)
 - Nature and places adds: cars driving by (frequent passes with tyre hiss, left↔right), crackling fireplace (low rumble + random crackles and pops), castle stone hall (wind through a generated 3.2 s stone-hall reverb + echoing drips), summer night crickets, spaceship engine room (deep rumble + beating 50 Hz hum + air), purring cat (26 Hz purr with slow breathing). All synthesised.
-- **Verified:** syntax only.
+- **Verified:** syntax only (and it did not start – see 0.1.4).
 
 ## 0.1.2 – more places (2026-12-19)
 - Ocean: calm waves (breath-synced, egg follows), lapping at the shore, storm at sea. Rain: light, heavy, on the roof, with thunder (random low bursts every 22–60 s, panned). New layer **Nature and places**: forest (wind in leaves + synthesised bird chirps), waterfall, wind howling in a tunnel (high-Q band-pass with wandering frequency and gusts), distant city at night (low rumble + cars passing left↔right). All generated; no recordings.
