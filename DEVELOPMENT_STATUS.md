@@ -7,7 +7,8 @@
 - Birds: phrases of 2–6 chirps with sin² envelope, pitch sweep, vibrato and a soft 2nd harmonic.
 - Thunder: 2–4 overlapping bursts, the first strongest – rolling instead of one boom.
 - Ideas from Ambient Sound Mixer (MIT), credited in README; own implementation.
-- **Tested in headless Chrome:** load, play, all ocean/rain/nature types, presets, pickers, language, stop – no errors. Not yet listened to.
+- **Tested in headless Chrome:** load, play, all ocean/rain/nature types, presets, pickers, language, stop – no errors.
+- **Listened to by the owner (00:55):** works and sounds good overall; the hum (Cluck Tuning) and the castle drips are favourites ("would suit a good LitRPG"). **Fireplace lacks a real fire feel** – to improve.
 
 ## 0.1.4 – fix (2026-12-19)
 - 0.1.2/0.1.3 did not start: `SEL` was used before it was declared → script stopped at load, page showed no texts and nothing reacted (found by the owner, 00:36). Fixed.

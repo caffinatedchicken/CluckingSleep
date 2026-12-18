@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Next (planned 2026-12-19)
+- **Better fireplace** (owner: "lacks fire vibe"): low roar/whoosh that breathes (band-passed brown ~150–400 Hz with drift), soft gas hiss (4–8 kHz), crackles in clusters instead of single clicks, an occasional log settling (low thump + rustle), and a few sharp pops.
 - **3D sound around the head** – Web Audio HRTF panner: birds above, drops around, thunder far away, cars passing around you, cat close by. (Inspired by auto-asmr, GPLv3.)
 - **ASMR category** – generated: hair/scalp scratching (first – owner's trigger), tapping, brushing, pencil writing, bubbling stream. Mouth sounds are not synthesised (they sound artificial) – use your own files.
 - **Import your own audio** – drag a file in; it stays on your machine (never uploaded); loops or plays once, with the soundscape and sleep timer around it.
