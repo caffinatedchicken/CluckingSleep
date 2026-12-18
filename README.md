@@ -7,7 +7,9 @@ Part of **The BAWK Collective**. WE ARE THE BAWK. *Resistance is fowl-tile.*
 *Dansk nedenfor.*
 
 ## Use it
-Open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) and tap the egg. That is all – it is one self-contained file.
+**▶ Open it now: https://caffinatedchicken.github.io/CluckingSleep/** – on a phone, add it to the home screen from the browser menu.
+
+Or open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) and tap the egg. That is all – it is one self-contained file.
 
 ## The egg scale (presets)
 | Preset | What it is |
@@ -34,7 +36,7 @@ Open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) and 
 - Inspired by layered binaural meditation recordings; its own technique, sounds and names. Not affiliated with any trademark holder.
 
 ## Dansk
-**En meditativ lydapp, der laver al lyd live i browseren:** havbølger der ånder med dig, regn, brun/pink/hvid støj, en blød flade, en varm brummetone at starte med (Cluck Tuning) og binaurale toner, der glider roligt mellem tilstande. Ingen lydfiler, intet netværk, ingen konti, ingen telemetri. Åbn `index.html` og tryk på ægget. Stemning og ro – ikke medicin. Binaurale toner kræver hovedtelefoner.
+**En meditativ lydapp, der laver al lyd live i browseren:** havbølger der ånder med dig, regn, brun/pink/hvid støj, en blød flade, en varm brummetone at starte med (Cluck Tuning) og binaurale toner, der glider roligt mellem tilstande. Ingen lydfiler, intet netværk, ingen konti, ingen telemetri. **Åbn den her: https://caffinatedchicken.github.io/CluckingSleep/** – eller åbn `index.html` og tryk på ægget. Stemning og ro – ikke medicin. Binaurale toner kræver hovedtelefoner.
 
 ## License
 GPLv3 – see [LICENSE](LICENSE). Fork it, change it, carry it on; please give a redistributed fork its own name.
