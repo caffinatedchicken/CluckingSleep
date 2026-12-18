@@ -143,7 +143,7 @@ function setVol(g,v,tc){if(g)g.gain.setTargetAtTime(v,ctx.currentTime,tc||1.2)}
 
 function startLFO(){
   if(N.lfo){N.lfo.stop();N.lfo.disconnect()}
-  N.lfoF=S.breath/60*(N.lfoMul||1);N.lfo=osc(N.lfoF);lfoT0=ctx.currentTime;N.lfo.connect(N.lfoG)
+  N.lfoF=S.breath/60*(N.lfoMul||1);N.lfo=osc(N.lfoF);lfoT0=ctx.currentTime;N.lfo.connect(N.lfoG);if(N.oBright)N.lfo.connect(N.oBright)
 }
 function schedDelta(from){
   const now=ctx.currentTime,at=Math.max(from,now);
@@ -160,23 +160,54 @@ function clearGrp(g){if(N.tm&&N.tm[g]){clearTimeout(N.tm[g]);N.tm[g]=null}}
 function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
 function pan(to,v){const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=v||0;p.connect(to);return p}
 function burst(buf,to,dur,shape){const src=ctx.createBufferSource();src.buffer=buf;const g=gain(0,to),t=ctx.currentTime;shape(g.gain,t);src.connect(g);src.start(t,Math.random()*(buf.duration-dur-2));src.stop(t+dur);return src}
+// "drift": a slow, smoothed random control signal (organic LFO), looped
+function drift(sec,minStep,maxStep){
+  const sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
+  let i=0,a=Math.random()*2-1,first=a;
+  while(i<n){let len=Math.floor((minStep+Math.random()*(maxStep-minStep))*sr);if(i+len>=n-sr*.5)len=n-i;
+    const z=i+len>=n?first:Math.random()*2-1;for(let k=0;k<len&&i<n;k++,i++){const t=k/len,e=t*t*(3-2*t);d[i]=a+(z-a)*e}a=z}
+  const src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.start();return src}
+function driftTo(param,depth,sec,minStep,maxStep){const g=gain(depth,param);const s=drift(sec,minStep,maxStep);s.connect(g);return [s,g]}
+// rain drops: short decaying resonances with a tick, Poisson-timed, scheduled ahead in batches
+function drops(rate,fMin,fMax,decay,tick){
+  const now=ctx.currentTime;let t=now+.05;const end=now+.55;
+  while(true){t+=-Math.log(1-Math.random())/rate;if(t>end)break;
+    const f=fMin*Math.pow(fMax/fMin,Math.random()),p=pan(N.rV,Math.random()*1.8-.9),o=ctx.createOscillator(),g=gain(0,p),a=.03+Math.random()*.09,dk=decay*(.6+Math.random()*.8);
+    o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.12,t+dk);g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0003,t+dk);o.connect(g);o.start(t);o.stop(t+dk+.01);
+    if(tick){const hp=filt("highpass",3500);hp.connect(p);const src=ctx.createBufferSource();src.buffer=N.buf.white;const tg=gain(0,null);src.connect(tg);tg.connect(hp);tg.gain.setValueAtTime(a*tick,t);tg.gain.exponentialRampToValueAtTime(.0003,t+.008);src.start(t,Math.random()*8);src.stop(t+.012)}}
+}
+const sin2=(()=>{const c=new Float32Array(33);for(let i=0;i<33;i++){const w=Math.sin(Math.PI*i/32);c[i]=w*w}return c})();
 function setOcean(){
   if(!ctx)return;const o={calm:[750,.45,.42,1],lap:[520,.32,.3,2.6],storm:[1900,.62,.36,1.7]}[S.otype]||[750,.45,.42,1];
-  N.oLP.frequency.setTargetAtTime(o[0],ctx.currentTime,.8);N.oA.gain.value=o[1];N.lfoG.gain.setTargetAtTime(o[2],ctx.currentTime,.8);N.lfoMul=o[3];startLFO();
+  N.oLP.frequency.setTargetAtTime(o[0],ctx.currentTime,.8);N.oA.gain.value=o[1];N.lfoG.gain.setTargetAtTime(o[2],ctx.currentTime,.8);N.lfoMul=o[3];
+  // the crest gets brighter (cutoff follows the swell); a slow drift keeps waves from repeating
+  if(!N.oBright){N.oBright=gain(0,N.oLP.frequency)}N.oBright.gain.setTargetAtTime(o[0]*.55,ctx.currentTime,.8);startLFO();
+  if(N.oDrift)N.oDrift.forEach(x=>{try{x.stop?x.stop():0;x.disconnect()}catch(e){}});
+  N.oDrift=S.otype==="calm"?[]:driftTo(N.oA.gain,o[1]*.45,97,3,9);
 }
 function setRain(){
-  if(!ctx)return;clearGrp("rain");try{N.rSrc.disconnect()}catch(e){}
+  if(!ctx)return;clearGrp("rain");clearGrp("drops");try{N.rSrc.disconnect()}catch(e){}
   const t=S.rtype;let a;
   if(t==="roof"){a=filt("bandpass",1100,.6);const b=filt("lowpass",3500);a.connect(b);b.connect(N.rV)}
   else{a=filt("highpass",t==="light"?2600:900);const b=filt("lowpass",t==="light"?9000:7000);a.connect(b);b.connect(N.rV)}
   N.rSrc.connect(a);N.rTrim.gain.value={light:.7,heavy:1.25,roof:1.1,thunder:1.15}[t]||1;
+  const dp={light:[7,2500,6500,.03,.6],heavy:[26,1800,6000,.025,.5],roof:[16,500,1600,.06,.9],thunder:[20,1800,6000,.025,.5]}[t];
+  if(dp)every("drops",.5,.5,()=>drops(...dp));
   if(t==="thunder")every("rain",22,60,()=>{const lp=filt("lowpass",160+Math.random()*120);lp.connect(pan(N.rV,Math.random()*1.2-.6));
-    burst(N.buf.brown,lp,9,(g,t0)=>{g.setValueAtTime(0,t0);g.linearRampToValueAtTime(2.2,t0+.25+Math.random()*.6);g.exponentialRampToValueAtTime(.001,t0+8.5)})});
+    // rolling: 2-4 overlapping bursts, the first may crack
+    const n=2+Math.floor(Math.random()*3);let off=0;
+    for(let k=0;k<n;k++){const pk=(k===0?2.4:1.2+Math.random()*1.2),len=4+Math.random()*5,o2=off;
+      setTimeout(()=>{if(ctx)burst(N.buf.brown,lp,len+.5,(g,t0)=>{g.setValueAtTime(0,t0);g.linearRampToValueAtTime(pk,t0+.15+Math.random()*.5);g.exponentialRampToValueAtTime(.001,t0+len)})},o2*1000);off+=.6+Math.random()*1.8}});
 }
 function chirp(){
-  const p=pan(N.xIn,Math.random()*1.6-.8),n=2+Math.floor(Math.random()*4),f=2200+Math.random()*2200;let t=ctx.currentTime+.05;
-  for(let i=0;i<n;i++){const o=ctx.createOscillator(),g=gain(0,p);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(1.2+Math.random()*.4),t+.09);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g);o.start(t);o.stop(t+.14);t+=.13+Math.random()*.12}
+  // one bird phrase: n chirps, each with a sin² envelope, a pitch sweep, light vibrato and a soft 2nd harmonic
+  const p=pan(N.xIn,Math.random()*1.6-.8),n=2+Math.floor(Math.random()*5),base=2000+Math.random()*2600,amp=.04+Math.random()*.06,
+    sweep=Math.random()<.5?.7+Math.random()*.2:1.15+Math.random()*.35,vibHz=18+Math.random()*30;let t=ctx.currentTime+.05;
+  for(let i=0;i<n;i++){const dur=.05+Math.random()*.11,f0=base*(.92+Math.random()*.16),g=gain(0,p),o=ctx.createOscillator(),h=ctx.createOscillator(),hg=gain(.25,g),v=ctx.createOscillator(),vg=gain(f0*.03,o.frequency);
+    o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*sweep,t+dur);h.frequency.setValueAtTime(f0*2,t);h.frequency.linearRampToValueAtTime(f0*sweep*2,t+dur);
+    v.frequency.value=vibHz;v.connect(vg);o.connect(g);h.connect(hg);
+    const c=sin2.map(x=>x*amp);g.gain.setValueCurveAtTime(c,t,dur);
+    for(const x of [o,h,v]){x.start(t);x.stop(t+dur+.02)}t+=dur+.03+Math.random()*.07}
 }
 function car(road){
   const p=ctx.createStereoPanner?ctx.createStereoPanner():null,bp=filt("bandpass",380+Math.random()*250,.8),t=ctx.currentTime,d=5+Math.random()*4,dir=Math.random()<.5?-1:1;
@@ -198,15 +229,15 @@ function cricket(){const p=pan(N.xIn,Math.random()*1.8-.9),f=4200+Math.random()*
 function setNature(){
   if(!ctx)return;clearGrp("nature");if(N.xNodes)N.xNodes.forEach(n=>{try{n.stop?n.stop():0;n.disconnect()}catch(e){}});N.xNodes=[];
   const keep=(...a)=>{N.xNodes.push(...a);return a[0]},t=S.xtype;
-  if(t==="forest"){const s=keep(loop(N.buf.pink)),bp=keep(filt("bandpass",2600,.5)),g=keep(gain(.35,N.xIn)),l=keep(osc(.07)),lg=keep(gain(.2,g.gain));s.connect(bp);bp.connect(g);l.connect(lg);every("nature",2,8,chirp)}
+  if(t==="forest"){const s=keep(loop(N.buf.pink)),bp=keep(filt("bandpass",2600,.5)),g=keep(gain(.3,N.xIn));s.connect(bp);bp.connect(g);keep(...driftTo(g.gain,.22,83,2,7));keep(...driftTo(bp.frequency,700,71,3,9));every("nature",1.5,7,chirp)}
   else if(t==="waterfall"){const s=keep(loop(N.buf.pink)),w=keep(loop(N.buf.white)),lp=keep(filt("lowpass",3800)),g=keep(gain(.9,N.xIn)),wg=keep(gain(.25,lp));s.connect(lp);w.connect(wg);lp.connect(g)}
-  else if(t==="tunnel"){const s=keep(loop(N.buf.white)),bp=keep(filt("bandpass",480,14)),g=keep(gain(1.6,N.xIn)),l1=keep(osc(.05)),l2=keep(osc(.13)),f1=keep(gain(170,bp.frequency)),f2=keep(gain(60,bp.frequency)),gl=keep(osc(.09)),gg=keep(gain(.7,g.gain));
-    s.connect(bp);bp.connect(g);l1.connect(f1);l2.connect(f2);gl.connect(gg)}
+  else if(t==="tunnel"){const s=keep(loop(N.buf.white)),bp=keep(filt("bandpass",480,14)),g=keep(gain(1.5,N.xIn));s.connect(bp);bp.connect(g);
+    keep(...driftTo(bp.frequency,200,89,2,8));keep(...driftTo(g.gain,.8,67,1.5,6))}
   else if(t==="city"){const s=keep(loop(N.buf.brown)),lp=keep(filt("lowpass",260)),g=keep(gain(.7,N.xIn));s.connect(lp);lp.connect(g);every("nature",5,14,()=>car(false))}
   else if(t==="road"){const s=keep(loop(N.buf.brown)),lp=keep(filt("lowpass",180)),g=keep(gain(.35,N.xIn));s.connect(lp);lp.connect(g);every("nature",3,9,()=>car(true))}
-  else if(t==="fire"){const s=keep(loop(N.buf.brown)),lp=keep(filt("lowpass",420)),g=keep(gain(.55,N.xIn)),l=keep(osc(.3)),lg=keep(gain(.15,g.gain));s.connect(lp);lp.connect(g);l.connect(lg);every("nature",.06,.45,crackle)}
-  else if(t==="castle"){const rv=reverb(),s=keep(loop(N.buf.white)),bp=keep(filt("bandpass",320,6)),g=keep(gain(.9,rv)),dry=keep(gain(.25,N.xIn)),l=keep(osc(.04)),lf=keep(gain(90,bp.frequency)),gl=keep(osc(.07)),gg=keep(gain(.5,g.gain));
-    s.connect(bp);bp.connect(g);bp.connect(dry);l.connect(lf);gl.connect(gg);every("nature",1.2,5,drip)}
+  else if(t==="fire"){const s=keep(loop(N.buf.brown)),lp=keep(filt("lowpass",420)),g=keep(gain(.55,N.xIn)),s2=null;s.connect(lp);lp.connect(g);keep(...driftTo(g.gain,.18,41,.4,2.5));every("nature",.06,.45,crackle)}
+  else if(t==="castle"){const rv=reverb(),s=keep(loop(N.buf.white)),bp=keep(filt("bandpass",320,6)),g=keep(gain(.9,rv)),dry=keep(gain(.25,N.xIn)),l=keep(osc(.04)),lf=keep(gain(90,bp.frequency)),s2=null;
+    s.connect(bp);bp.connect(g);bp.connect(dry);l.connect(lf);keep(...driftTo(g.gain,.5,79,2,8));every("nature",1.2,5,drip)}
   else if(t==="crickets"){const s=keep(loop(N.buf.pink)),lp=keep(filt("lowpass",900)),g=keep(gain(.18,N.xIn));s.connect(lp);lp.connect(g);every("nature",.35,1.6,cricket)}
   else if(t==="ship"){const s=keep(loop(N.buf.brown)),lp=keep(filt("lowpass",140)),g=keep(gain(1,N.xIn)),a=keep(loop(N.buf.pink)),bp=keep(filt("bandpass",800,1)),ag=keep(gain(.08,N.xIn));s.connect(lp);lp.connect(g);a.connect(bp);bp.connect(ag);
     for(const [f,v] of [[50,.12],[50.4,.1],[100,.05],[150.2,.02]]){const o=keep(osc(f)),og=keep(gain(v,N.xIn));o.connect(og)}}

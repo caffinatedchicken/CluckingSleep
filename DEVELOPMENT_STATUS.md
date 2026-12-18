@@ -1,5 +1,14 @@
 # Development status
 
+## 0.2.0 – better engine (2026-12-19)
+- Organic "drift" control signals (smoothed random, looped) replace sine LFOs for forest gusts, tunnel howl, fire flicker and castle wind.
+- Ocean: crest brightens with the swell (low-pass follows it); lapping/storm get an extra irregular swell; calm waves stay breath-synced.
+- Rain: Poisson-timed droplets (short decaying tones + tick, panned) on top of the hiss; roof drops lower and longer.
+- Birds: phrases of 2–6 chirps with sin² envelope, pitch sweep, vibrato and a soft 2nd harmonic.
+- Thunder: 2–4 overlapping bursts, the first strongest – rolling instead of one boom.
+- Ideas from Ambient Sound Mixer (MIT), credited in README; own implementation.
+- **Tested in headless Chrome:** load, play, all ocean/rain/nature types, presets, pickers, language, stop – no errors. Not yet listened to.
+
 ## 0.1.4 – fix (2026-12-19)
 - 0.1.2/0.1.3 did not start: `SEL` was used before it was declared → script stopped at load, page showed no texts and nothing reacted (found by the owner, 00:36). Fixed.
 - **Now tested in headless Chrome (Playwright):** load without errors; play; every ocean, rain and nature type switched while playing; all presets; frequency pickers; language switch; stop. Not yet listened to by a person.

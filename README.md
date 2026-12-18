@@ -38,5 +38,8 @@ Or open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) a
 ## Dansk
 **En meditativ lydapp, der laver al lyd live i browseren:** havbølger der ånder med dig, regn, brun/pink/hvid støj, en blød flade, en varm brummetone at starte med (Cluck Tuning) og binaurale toner, der glider roligt mellem tilstande. Ingen lydfiler, intet netværk, ingen konti, ingen telemetri. **Åbn den her: https://caffinatedchicken.github.io/CluckingSleep/** – eller åbn `index.html` og tryk på ægget. Stemning og ro – ikke medicin. Binaurale toner kræver hovedtelefoner.
 
+## Thanks
+Sound-engine ideas – two incommensurate swells with brighter crests, Poisson-timed droplets, sin²-windowed bird chirps with vibrato and a soft harmonic, multi-burst rolling thunder – were inspired by [Ambient Sound Mixer](https://github.com/unupunct/Ambient-Sound-Mixer) (MIT). Hen Zen's code is its own JavaScript implementation; no code was copied.
+
 ## License
 GPLv3 – see [LICENSE](LICENSE). Fork it, change it, carry it on; please give a redistributed fork its own name.
