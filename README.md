@@ -1,6 +1,6 @@
 # Clucking Sleep – Hen Zen
 
-**A meditative sound app that makes everything live in your browser.** Ocean waves that breathe with you, rain, brown/pink/white noise, a soft pad, a warm hum tone to start with, and binaural tones that glide slowly between states. No sound files, no network, no accounts, no telemetry.
+**A meditative sound app that makes everything live in your browser.** Ocean waves that breathe with you (or a storm), rain (with thunder if you like), a forest with birds, a waterfall, wind howling in a tunnel, a distant city at night, brown/pink/white noise, a soft pad, a warm hum tone to start with, and binaural tones that glide slowly between states. No sound files, no network, no accounts, no telemetry.
 
 Part of **The BAWK Collective**. WE ARE THE BAWK. *Resistance is fowl-tile.*
 

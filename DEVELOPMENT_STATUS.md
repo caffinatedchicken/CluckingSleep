@@ -1,5 +1,10 @@
 # Development status
 
+## 0.1.2 – more places (2026-12-19)
+- Ocean: calm waves (breath-synced, egg follows), lapping at the shore, storm at sea. Rain: light, heavy, on the roof, with thunder (random low bursts every 22–60 s, panned). New layer **Nature and places**: forest (wind in leaves + synthesised bird chirps), waterfall, wind howling in a tunnel (high-Q band-pass with wandering frequency and gusts), distant city at night (low rumble + cars passing left↔right). All generated; no recordings.
+- Breathing cue shown only for calm waves. Hen Nap preset now has forest + birds.
+- **Verified:** syntax only – needs a listen on Windows and Android.
+
 ## 0.1.1 – known frequencies (2026-12-19)
 - Pickers for frequencies people experiment with: Δ 2/4/6/7.83 (Schumann)/10/14/40 Hz; base tones 111, 136.1 ("Om"), solfeggio 174–528, 432 Hz. Base tone range up to 600 Hz, Δ in 0.01 Hz steps. Neutral note in both languages: most claims about them are undocumented.
 - **Live (GitHub Pages) since 2026-12-19 00:17**, opened by the owner on Windows.

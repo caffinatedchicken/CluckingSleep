@@ -66,8 +66,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);f
 
   <h2 data-t="layers"></h2>
   <div class="grid">
-    <div class="card"><div class="row"><span data-t="ocean"></span><output id="oOcean"></output></div><input id="ocean" type="range" min="0" max="100"></div>
-    <div class="card"><div class="row"><span data-t="rain"></span><output id="oRain"></output></div><input id="rain" type="range" min="0" max="100"></div>
+    <div class="card"><div class="row"><span data-t="ocean"></span><output id="oOcean"></output></div><input id="ocean" type="range" min="0" max="100"><select id="otype"><option value="calm" data-t="calm"></option><option value="lap" data-t="lap"></option><option value="storm" data-t="storm"></option></select></div>
+    <div class="card"><div class="row"><span data-t="rain"></span><output id="oRain"></output></div><input id="rain" type="range" min="0" max="100"><select id="rtype"><option value="light" data-t="light"></option><option value="heavy" data-t="heavy"></option><option value="roof" data-t="roof"></option><option value="thunder" data-t="thunder"></option></select></div>
+    <div class="card"><div class="row"><span data-t="nature"></span><output id="oNature"></output></div><input id="nature" type="range" min="0" max="100"><select id="xtype"><option value="forest" data-t="forest"></option><option value="waterfall" data-t="waterfall"></option><option value="tunnel" data-t="tunnel"></option><option value="city" data-t="city"></option></select></div>
     <div class="card"><div class="row"><span data-t="noise"></span><select id="ntype"><option value="brown" data-t="brown"></option><option value="pink" data-t="pink"></option><option value="white" data-t="white"></option></select></div><input id="noise" type="range" min="0" max="100"></div>
     <div class="card"><div class="row"><span data-t="pad"></span><output id="oPad"></output></div><input id="pad" type="range" min="0" max="100"><p class="note" data-t="padnote"></p></div>
   </div>
@@ -91,9 +92,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);f
 <script>
 {
 const T={
-da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",known:"Kendte frekvenser …",knownnote:"Frekvenser folk har eksperimenteret med. De fleste påstande om dem er ikke dokumenteret – brug dem fordi de lyder rart.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
+da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",nature:"Natur og steder",calm:"Rolige bølger (følger åndedrættet)",lap:"Skvulp ved bredden",storm:"Storm på havet",light:"Let regn",heavy:"Kraftig regn",roof:"Regn på taget",thunder:"Regn med torden",forest:"Skov med fugle",waterfall:"Vandfald",tunnel:"Vindhyl i tunnel",city:"Fjern by om natten",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",known:"Kendte frekvenser …",knownnote:"Frekvenser folk har eksperimenteret med. De fleste påstande om dem er ikke dokumenteret – brug dem fordi de lyder rart.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
 bands:["delta – dyb søvn","theta – drømmende","alpha – rolig og vågen","beta – vågen","gamma"]},
-en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",known:"Known frequencies …",knownnote:"Frequencies people have experimented with. Most claims about them are not documented – use them because they sound nice.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
+en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",nature:"Nature and places",calm:"Calm waves (follow your breath)",lap:"Lapping at the shore",storm:"Storm at sea",light:"Light rain",heavy:"Heavy rain",roof:"Rain on the roof",thunder:"Rain with thunder",forest:"Forest with birds",waterfall:"Waterfall",tunnel:"Wind howling in a tunnel",city:"Distant city at night",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",known:"Known frequencies …",knownnote:"Frequencies people have experimented with. Most claims about them are not documented – use them because they sound nice.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
 bands:["delta – deep sleep","theta – dreamy","alpha – calm and awake","beta – alert","gamma"]}};
 // stages: [minutes from end of tuning, Δ]
 const P=[
@@ -104,14 +105,15 @@ const P=[
 {id:"deep",da:"Friturestegt",en:"Deep Fried",dd:"Den dybeste – lang glidetur mod delta. Til natten.",de:"The deepest – a long glide towards delta. For the night.",s:{ocean:45,rain:0,noise:28,ntype:"brown",pad:8,bin:30,carrier:180,layer2:false,tuning:3,breath:5,timer:45},st:[[0,8],[40,2]]},
 {id:"astro",da:"🚀 Eggstronaut",en:"🚀 Eggstronaut",dd:"Lang rejse ud i mørket: alpha → theta → delta.",de:"A long journey into the dark: alpha → theta → delta.",s:{ocean:35,rain:0,noise:25,ntype:"brown",pad:15,bin:32,carrier:190,layer2:false,tuning:3,breath:5.5,timer:60},st:[[0,10],[15,6],[45,2.5]]},
 {id:"scram",da:"Røræg",en:"Scrambled",dd:"Flere lag og tonerne fremme. Mind melter.",de:"Several layers, tones up front. Mind melter.",s:{ocean:20,rain:0,noise:10,ntype:"pink",pad:0,bin:55,carrier:230,layer2:true,tuning:2,breath:6,timer:0},st:[[0,7],[8,12],[16,5],[25,9]]},
-{id:"nap",da:"Hønseblund",en:"Hen Nap",dd:"10 minutters pause midt på dagen.",de:"A 10-minute break in the middle of the day.",s:{ocean:35,rain:10,noise:10,ntype:"pink",pad:0,bin:25,carrier:210,layer2:false,tuning:0,breath:6,timer:10},st:[[0,10],[8,6]]},
+{id:"nap",da:"Hønseblund",en:"Hen Nap",dd:"10 minutters pause midt på dagen – med skov og fugle.",de:"A 10-minute break in the middle of the day – with forest and birds.",s:{nature:25,xtype:"forest",ocean:25,rain:0,noise:10,ntype:"pink",pad:0,bin:25,carrier:210,layer2:false,tuning:0,breath:6,timer:10},st:[[0,10],[8,6]]},
 {id:"music",da:"Under musik",en:"Under music",dd:"Lavt havbrus og en blød tone – til post-rock. Ingen binaurale.",de:"Low ocean and a soft pad – for post-rock. No binaural.",s:{ocean:30,rain:0,noise:0,ntype:"brown",pad:22,bin:0,carrier:200,layer2:false,tuning:0,breath:6,timer:0},st:[[0,8]]},
 ];
 const $=id=>document.getElementById(id);
 let lang=(navigator.language||"").startsWith("da")?"da":"en";
 let cur="raw",stages=P[0].st,manual=false;
-const S={...P[0].s};
-const keys=["ocean","rain","noise","pad","bin","carrier","delta","tuning","breath"];
+const S={...P[0].s,nature:0,...SEL};
+const keys=["ocean","rain","noise","pad","bin","carrier","delta","tuning","breath","nature"];
+const SEL={otype:"calm",rtype:"light",xtype:"forest"};
 try{const sv=JSON.parse(localStorage.getItem("henzen")||"null");if(sv){Object.assign(S,sv.S||{});cur=sv.cur||cur;lang=sv.lang||lang;}}catch(e){}
 const saved=()=>{try{localStorage.setItem("henzen",JSON.stringify({S,cur,lang}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S,cur,lang}));
@@ -141,7 +143,7 @@ function setVol(g,v,tc){if(g)g.gain.setTargetAtTime(v,ctx.currentTime,tc||1.2)}
 
 function startLFO(){
   if(N.lfo){N.lfo.stop();N.lfo.disconnect()}
-  N.lfo=osc(S.breath/60);lfoT0=ctx.currentTime;N.lfo.connect(N.lfoG)
+  N.lfoF=S.breath/60*(N.lfoMul||1);N.lfo=osc(N.lfoF);lfoT0=ctx.currentTime;N.lfo.connect(N.lfoG)
 }
 function schedDelta(from){
   const now=ctx.currentTime,at=Math.max(from,now);
@@ -152,9 +154,47 @@ function schedDelta(from){
   }
   N.l1.frequency.setTargetAtTime(S.carrier,now,.5);N.l2.frequency.setTargetAtTime(S.carrier*1.6,now,.5);
 }
+// scheduled one-shot events (thunder, birds, cars), per group
+function every(grp,minS,maxS,fn){const go=()=>{if(!ctx||!N.tm)return;fn();N.tm[grp]=setTimeout(go,(minS+Math.random()*(maxS-minS))*1000)};N.tm[grp]=setTimeout(go,(minS*.4+Math.random()*minS)*1000)}
+function clearGrp(g){if(N.tm&&N.tm[g]){clearTimeout(N.tm[g]);N.tm[g]=null}}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function pan(to,v){const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=v||0;p.connect(to);return p}
+function burst(buf,to,dur,shape){const src=ctx.createBufferSource();src.buffer=buf;const g=gain(0,to),t=ctx.currentTime;shape(g.gain,t);src.connect(g);src.start(t,Math.random()*(buf.duration-dur-2));src.stop(t+dur);return src}
+function setOcean(){
+  if(!ctx)return;const o={calm:[750,.45,.42,1],lap:[520,.32,.3,2.6],storm:[1900,.62,.36,1.7]}[S.otype]||[750,.45,.42,1];
+  N.oLP.frequency.setTargetAtTime(o[0],ctx.currentTime,.8);N.oA.gain.value=o[1];N.lfoG.gain.setTargetAtTime(o[2],ctx.currentTime,.8);N.lfoMul=o[3];startLFO();
+}
+function setRain(){
+  if(!ctx)return;clearGrp("rain");try{N.rSrc.disconnect()}catch(e){}
+  const t=S.rtype;let a;
+  if(t==="roof"){a=filt("bandpass",1100,.6);const b=filt("lowpass",3500);a.connect(b);b.connect(N.rV)}
+  else{a=filt("highpass",t==="light"?2600:900);const b=filt("lowpass",t==="light"?9000:7000);a.connect(b);b.connect(N.rV)}
+  N.rSrc.connect(a);N.rTrim.gain.value={light:.7,heavy:1.25,roof:1.1,thunder:1.15}[t]||1;
+  if(t==="thunder")every("rain",22,60,()=>{const lp=filt("lowpass",160+Math.random()*120);lp.connect(pan(N.rV,Math.random()*1.2-.6));
+    burst(N.buf.brown,lp,9,(g,t0)=>{g.setValueAtTime(0,t0);g.linearRampToValueAtTime(2.2,t0+.25+Math.random()*.6);g.exponentialRampToValueAtTime(.001,t0+8.5)})});
+}
+function chirp(){
+  const p=pan(N.xIn,Math.random()*1.6-.8),n=2+Math.floor(Math.random()*4),f=2200+Math.random()*2200;let t=ctx.currentTime+.05;
+  for(let i=0;i<n;i++){const o=ctx.createOscillator(),g=gain(0,p);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(1.2+Math.random()*.4),t+.09);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g);o.start(t);o.stop(t+.14);t+=.13+Math.random()*.12}
+}
+function car(){
+  const p=ctx.createStereoPanner?ctx.createStereoPanner():null,bp=filt("bandpass",380+Math.random()*250,.8),t=ctx.currentTime,d=5+Math.random()*4,dir=Math.random()<.5?-1:1;
+  if(p){p.pan.setValueAtTime(-.9*dir,t);p.pan.linearRampToValueAtTime(.9*dir,t+d);bp.connect(p);p.connect(N.xIn)}else bp.connect(N.xIn);
+  burst(N.buf.brown,bp,d,(g,t0)=>{g.setValueAtTime(0,t0);g.linearRampToValueAtTime(.9,t0+d/2);g.linearRampToValueAtTime(0,t0+d)});
+}
+function setNature(){
+  if(!ctx)return;clearGrp("nature");if(N.xNodes)N.xNodes.forEach(n=>{try{n.stop?n.stop():0;n.disconnect()}catch(e){}});N.xNodes=[];
+  const keep=(...a)=>{N.xNodes.push(...a);return a[0]},t=S.xtype;
+  if(t==="forest"){const s=keep(loop(N.buf.pink)),bp=keep(filt("bandpass",2600,.5)),g=keep(gain(.35,N.xIn)),l=keep(osc(.07)),lg=keep(gain(.2,g.gain));s.connect(bp);bp.connect(g);l.connect(lg);every("nature",2,8,chirp)}
+  else if(t==="waterfall"){const s=keep(loop(N.buf.pink)),w=keep(loop(N.buf.white)),lp=keep(filt("lowpass",3800)),g=keep(gain(.9,N.xIn)),wg=keep(gain(.25,lp));s.connect(lp);w.connect(wg);lp.connect(g)}
+  else if(t==="tunnel"){const s=keep(loop(N.buf.white)),bp=keep(filt("bandpass",480,14)),g=keep(gain(1.6,N.xIn)),l1=keep(osc(.05)),l2=keep(osc(.13)),f1=keep(gain(170,bp.frequency)),f2=keep(gain(60,bp.frequency)),gl=keep(osc(.09)),gg=keep(gain(.7,g.gain));
+    s.connect(bp);bp.connect(g);l1.connect(f1);l2.connect(f2);gl.connect(gg)}
+  else if(t==="city"){const s=keep(loop(N.buf.brown)),lp=keep(filt("lowpass",260)),g=keep(gain(.7,N.xIn));s.connect(lp);lp.connect(g);every("nature",5,14,car)}
+}
 function applyLevels(){
   if(!ctx)return;const now=ctx.currentTime,binOn=now>=tuneEnd-1;
-  setVol(N.oV,vol(S.ocean)*.9);setVol(N.rV,vol(S.rain)*.5);setVol(N.nV,vol(S.noise)*.6);setVol(N.pV,vol(S.pad)*.5);
+  setVol(N.oV,vol(S.ocean)*.9);setVol(N.xV,vol(S.nature)*.7);setVol(N.rV,vol(S.rain)*.5*(N.rTrim?N.rTrim.gain.value:1));setVol(N.nV,vol(S.noise)*.6);setVol(N.pV,vol(S.pad)*.5);
   if(binOn){setVol(N.b1V,vol(S.bin)*.35);setVol(N.b2V,$("layer2").checked?vol(S.bin)*.22:0)}
 }
 function setNoise(){
@@ -175,9 +215,10 @@ async function start(){
   N.buf={brown:noiseBuf("brown",23),pink:noiseBuf("pink",17),white:noiseBuf("white",13)};
   // ocean: brown noise, softened, swelling with the breath
   N.oV=gain(0,N.m);N.oA=gain(.45,N.oV);N.lfoG=gain(.42,N.oA.gain);
-  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=750;lp.connect(N.oA);loop(N.buf.brown).connect(lp);startLFO();
+  N.tm={};const lp=filt("lowpass",750);N.oLP=lp;lp.connect(N.oA);loop(N.buf.brown).connect(lp);setOcean();
   // rain: high white noise
-  N.rV=gain(0,N.m);const hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=1800;hp.connect(N.rV);loop(N.buf.white).connect(hp);
+  N.rV=gain(0,N.m);N.rTrim=gain(1,null);N.rSrc=loop(N.buf.white);setRain();
+  N.xV=gain(0,N.m);N.xIn=gain(1,N.xV);setNature();
   // noise bed
   N.nV=gain(0,N.m);setNoise();
   // pad: low open fifth with slow movement
@@ -199,7 +240,7 @@ async function start(){
   $("egg").classList.add("on");$("eggtxt").textContent="■";draw();
 }
 function stop(){
-  if(!ctx)return;clearTimeout(stopTimer);const c=ctx;ctx=null;N={};
+  if(!ctx)return;clearTimeout(stopTimer);if(N.tm)Object.values(N.tm).forEach(clearTimeout);const c=ctx;ctx=null;N={};
   try{c.close()}catch(e){}
   $("egg").classList.remove("on");$("eggtxt").textContent="▶";$("egg").style.transform="";$("cue").textContent=tr("start");$("stat").textContent="";
 }
@@ -214,11 +255,11 @@ function waves(ph){
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function draw(){
   if(!ctx){waves(0);return}
-  const now=ctx.currentTime,ph=2*Math.PI*(S.breath/60)*(now-lfoT0),s=Math.sin(ph);
+  const now=ctx.currentTime,ph=2*Math.PI*N.lfoF*(now-lfoT0),s=Math.sin(ph);
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("egg").style.transform=still?"":"scale("+(1+.09*s).toFixed(3)+")";
   if(!still)waves(now*.6);
-  $("cue").textContent=now<tuneEnd?tr("tuneCue"):(Math.cos(ph)>0?tr("in"):tr("out"));
+  $("cue").textContent=now<tuneEnd?tr("tuneCue"):(S.otype==="calm"&&S.ocean>0?(Math.cos(ph)>0?tr("in"):tr("out")):"");
   const d=N.r1.frequency.value-N.l1.frequency.value;
   let st=tr("elapsed")+" "+fmt(now-startedAt);
   if(S.bin>0)st+=" · Δ "+d.toFixed(1)+" Hz – "+T[lang].bands[bandOf(d)]+(manual?" ("+tr("manual")+")":"");
@@ -239,14 +280,14 @@ function out(){
   for(const k of keys)$(k).value=S[k]??$(k).value;
   $("ntype").value=S.ntype;$("layer2").checked=!!S.layer2;$("timer").value=String(S.timer||0);
   const pct=v=>v>0?v+" %":tr("off");
-  $("oOcean").textContent=pct(S.ocean);$("oRain").textContent=pct(S.rain);$("oPad").textContent=pct(S.pad);$("oBin").textContent=pct(S.bin);
+  $("oOcean").textContent=pct(S.ocean);$("oNature").textContent=pct(S.nature||0);for(const k in SEL)$(k).value=S[k]||SEL[k];$("oRain").textContent=pct(S.rain);$("oPad").textContent=pct(S.pad);$("oBin").textContent=pct(S.bin);
   {const dv=+$("delta").value;$("oDelta").textContent=(Number.isInteger(dv*2)?dv.toFixed(1):dv.toFixed(2))+" Hz"}$("band").textContent=T[lang].bands[bandOf(+$("delta").value)];
   $("oCarrier").textContent=(+S.carrier).toFixed(Number.isInteger(+S.carrier)?0:1)+" Hz";$("oTuning").textContent=S.tuning>0?S.tuning+" "+tr("min"):tr("off");$("oBreath").textContent=S.breath;
 }
 function usePreset(id){
-  const p=P.find(x=>x.id===id);if(!p)return;cur=id;stages=p.st;manual=false;Object.assign(S,p.s);S.delta=p.st[0][1];
+  const p=P.find(x=>x.id===id);if(!p)return;cur=id;stages=p.st;manual=false;Object.assign(S,{nature:0},p.s);S.delta=p.st[0][1];
   render();saved();
-  if(ctx){setNoise();startLFO();schedDelta(Math.max(tuneEnd,ctx.currentTime));applyLevels();setTimer()}
+  if(ctx){setNoise();setOcean();setRain();setNature();schedDelta(Math.max(tuneEnd,ctx.currentTime));applyLevels();setTimer()}
 }
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)usePreset(b.dataset.p)});
 $("lang").addEventListener("click",()=>{lang=lang==="da"?"en":"da";render();saved()});
@@ -257,6 +298,9 @@ for(const k of keys)$(k).addEventListener("input",()=>{
   else applyLevels();
 });
 for(const [pk,k] of [["dpick","delta"],["cpick","carrier"]])$(pk).addEventListener("change",()=>{const v=$(pk).value;if(!v)return;$(k).value=v;$(k).dispatchEvent(new Event("input"));$(pk).value=""});
+$("otype").addEventListener("change",()=>{S.otype=$("otype").value;saved();setOcean()});
+$("rtype").addEventListener("change",()=>{S.rtype=$("rtype").value;saved();setRain();applyLevels()});
+$("xtype").addEventListener("change",()=>{S.xtype=$("xtype").value;saved();setNature()});
 $("ntype").addEventListener("change",()=>{S.ntype=$("ntype").value;saved();setNoise()});
 $("layer2").addEventListener("change",()=>{S.layer2=$("layer2").checked;saved();applyLevels()});
 $("timer").addEventListener("change",()=>{S.timer=+$("timer").value;saved();setTimer()});
