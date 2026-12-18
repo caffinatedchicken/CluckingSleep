@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hen Zen</title>
+<meta name="claude:search" content="Hen Zen is a meditative sound app that generates ocean waves, rain, noise, a warm hum tone and binaural beats live in the browser. You pick a preset on an egg-themed depth scale, adjust layers with sliders, breathe with a glowing egg that swells with the waves, and set a sleep timer. It resembles a white-noise or meditation soundscape mixer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1d2a;--deep:#07141e;--ink:#e8eef2;--mute:#9fb3c2;--sea:#5ec2c6;--yolk:#ffb703;--shell:#f3ead8;--line:#1d3547}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:14px 18px}
+header h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.01em}
+header h1 span{color:var(--yolk)}
+#lang{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 70%,#123247 0%,var(--bg) 60%,var(--deep) 100%);min-height:min(62vh,520px);display:grid;place-items:center;overflow:hidden}
+.waves{position:absolute;inset:auto 0 0 0;height:38%;opacity:.55}
+#egg{position:relative;width:min(46vw,230px);aspect-ratio:3/4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 42% 34%,#fffaf0 0%,var(--shell) 45%,#c9bda4 100%);box-shadow:0 0 70px 6px rgba(255,183,3,.18);display:grid;place-items:center;border:0;cursor:pointer;transition:box-shadow .6s}
+#egg.on{box-shadow:0 0 110px 18px rgba(255,183,3,.35)}
+#egg b{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd166,var(--yolk) 60%,#e08e00);display:grid;place-items:center;color:#3a2500;font-size:15px;font-weight:800}
+#cue{position:absolute;top:18px;left:0;right:0;text-align:center;font-size:20px;font-weight:600;color:var(--shell);min-height:30px}
+#stat{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--mute);font-size:14px;padding:0 12px}
+</style>
+<header><h1>Hen <span>Zen</span></h1><button id="lang" type="button">EN</button></header>
+<section class="stage">
+  <div id="cue" aria-live="polite"></div>
+  <button id="egg" type="button" aria-label="Start / stop"><b id="eggtxt">▶</b></button>
+  <svg class="waves" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <path id="w1" fill="#0f3a4f" d=""/><path id="w2" fill="#0b2c3d" d=""/>
+  </svg>
+  <div id="stat"></div>
+</section>
+
+<style>
+main{max-width:1100px;margin:auto;padding:18px}
+h2{font-size:15px;font-weight:800;color:var(--mute);margin:22px 0 10px}
+#presets{display:flex;flex-wrap:wrap;gap:8px}
+#presets button{background:#10283a;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;text-align:left}
+#presets button[aria-pressed=true]{background:var(--yolk);color:#2a1a00;border-color:var(--yolk);font-weight:800}
+#pdesc{color:var(--mute);margin:10px 2px 0;min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:#0e2534;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row output{color:var(--sea);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--yolk);height:44px}
+select{background:#10283a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+label.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);font-size:13px}
+</style>
+<main>
+  <h2 data-t="presets"></h2>
+  <div id="presets"></div>
+  <p id="pdesc"></p>
+
+  <h2 data-t="layers"></h2>
+  <div class="grid">
+    <div class="card"><div class="row"><span data-t="ocean"></span><output id="oOcean"></output></div><input id="ocean" type="range" min="0" max="100"></div>
+    <div class="card"><div class="row"><span data-t="rain"></span><output id="oRain"></output></div><input id="rain" type="range" min="0" max="100"></div>
+    <div class="card"><div class="row"><span data-t="noise"></span><select id="ntype"><option value="brown" data-t="brown"></option><option value="pink" data-t="pink"></option><option value="white" data-t="white"></option></select></div><input id="noise" type="range" min="0" max="100"></div>
+    <div class="card"><div class="row"><span data-t="pad"></span><output id="oPad"></output></div><input id="pad" type="range" min="0" max="100"><p class="note" data-t="padnote"></p></div>
+  </div>
+
+  <h2 data-t="tones"></h2>
+  <div class="grid">
+    <div class="card"><div class="row"><span data-t="bin"></span><output id="oBin"></output></div><input id="bin" type="range" min="0" max="100"><p class="note" data-t="phones"></p></div>
+    <div class="card"><div class="row"><span data-t="delta"></span><output id="oDelta"></output></div><input id="delta" type="range" min="1" max="40" step="0.5"><p class="note" id="band"></p></div>
+    <div class="card"><div class="row"><span data-t="carrier"></span><output id="oCarrier"></output></div><input id="carrier" type="range" min="100" max="400" step="5"><label class="chk"><input id="layer2" type="checkbox"> <span data-t="layer2"></span></label></div>
+  </div>
+
+  <h2 data-t="session"></h2>
+  <div class="grid">
+    <div class="card"><div class="row"><span data-t="tuning"></span><output id="oTuning"></output></div><input id="tuning" type="range" min="0" max="10"><p class="note" data-t="tuningnote"></p></div>
+    <div class="card"><div class="row"><span data-t="breath"></span><output id="oBreath"></output></div><input id="breath" type="range" min="3" max="12" step="0.5"><p class="note" data-t="breathnote"></p></div>
+    <div class="card"><div class="row"><span data-t="timer"></span><select id="timer"><option value="0">–</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select></div><p class="note" data-t="timernote"></p></div>
+  </div>
+</main>
+<footer><p data-t="honest"></p></footer>
+
+<script>
+{
+const T={
+da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
+bands:["delta – dyb søvn","theta – drømmende","alpha – rolig og vågen","beta – vågen","gamma"]},
+en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
+bands:["delta – deep sleep","theta – dreamy","alpha – calm and awake","beta – alert","gamma"]}};
+// stages: [minutes from end of tuning, Δ]
+const P=[
+{id:"raw",da:"🥚 Rå æg",en:"🥚 Raw Egg",dd:"Let og vågen. Til at slappe af med åbne øjne.",de:"Light and awake. To relax with eyes open.",s:{ocean:35,rain:0,noise:12,ntype:"pink",pad:0,bin:30,carrier:220,layer2:false,tuning:0,breath:6,timer:0},st:[[0,10]]},
+{id:"soft",da:"Blødkogt",en:"Soft Boiled",dd:"Rolig og blød – god under lydbøger.",de:"Calm and soft – good under audiobooks.",s:{ocean:30,rain:0,noise:10,ntype:"pink",pad:0,bin:22,carrier:210,layer2:false,tuning:0,breath:6,timer:0},st:[[0,9],[20,7]]},
+{id:"hard",da:"Hårdkogt",en:"Hard Boiled",dd:"Fast fokus til meditation. Starter med Cluck Tuning.",de:"Steady focus for meditation. Starts with Cluck Tuning.",s:{ocean:35,rain:0,noise:18,ntype:"brown",pad:0,bin:35,carrier:200,layer2:false,tuning:3,breath:6,timer:0},st:[[0,6]]},
+{id:"fried",da:"🍳 Spejlæg",en:"🍳 Fried Egg",dd:"Intens: to lag og mere bevægelse. Hjernen bliver et spejlæg.",de:"Intense: two layers and more movement.",s:{ocean:22,rain:0,noise:14,ntype:"brown",pad:0,bin:45,carrier:210,layer2:true,tuning:2,breath:6,timer:0},st:[[0,10],[20,4]]},
+{id:"deep",da:"Friturestegt",en:"Deep Fried",dd:"Den dybeste – lang glidetur mod delta. Til natten.",de:"The deepest – a long glide towards delta. For the night.",s:{ocean:45,rain:0,noise:28,ntype:"brown",pad:8,bin:30,carrier:180,layer2:false,tuning:3,breath:5,timer:45},st:[[0,8],[40,2]]},
+{id:"astro",da:"🚀 Eggstronaut",en:"🚀 Eggstronaut",dd:"Lang rejse ud i mørket: alpha → theta → delta.",de:"A long journey into the dark: alpha → theta → delta.",s:{ocean:35,rain:0,noise:25,ntype:"brown",pad:15,bin:32,carrier:190,layer2:false,tuning:3,breath:5.5,timer:60},st:[[0,10],[15,6],[45,2.5]]},
+{id:"scram",da:"Røræg",en:"Scrambled",dd:"Flere lag og tonerne fremme. Mind melter.",de:"Several layers, tones up front. Mind melter.",s:{ocean:20,rain:0,noise:10,ntype:"pink",pad:0,bin:55,carrier:230,layer2:true,tuning:2,breath:6,timer:0},st:[[0,7],[8,12],[16,5],[25,9]]},
+{id:"nap",da:"Hønseblund",en:"Hen Nap",dd:"10 minutters pause midt på dagen.",de:"A 10-minute break in the middle of the day.",s:{ocean:35,rain:10,noise:10,ntype:"pink",pad:0,bin:25,carrier:210,layer2:false,tuning:0,breath:6,timer:10},st:[[0,10],[8,6]]},
+{id:"music",da:"Under musik",en:"Under music",dd:"Lavt havbrus og en blød tone – til post-rock. Ingen binaurale.",de:"Low ocean and a soft pad – for post-rock. No binaural.",s:{ocean:30,rain:0,noise:0,ntype:"brown",pad:22,bin:0,carrier:200,layer2:false,tuning:0,breath:6,timer:0},st:[[0,8]]},
+];
+const $=id=>document.getElementById(id);
+let lang=(navigator.language||"").startsWith("da")?"da":"en";
+let cur="raw",stages=P[0].st,manual=false;
+const S={...P[0].s};
+const keys=["ocean","rain","noise","pad","bin","carrier","delta","tuning","breath"];
+try{const sv=JSON.parse(localStorage.getItem("henzen")||"null");if(sv){Object.assign(S,sv.S||{});cur=sv.cur||cur;lang=sv.lang||lang;}}catch(e){}
+const saved=()=>{try{localStorage.setItem("henzen",JSON.stringify({S,cur,lang}))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>({S,cur,lang}));
+const tr=k=>T[lang][k];
+function bandOf(d){return d<4?0:d<8?1:d<13?2:d<30?3:4}
+
+// ---------- audio ----------
+let ctx=null,N={},t0=0,tuneEnd=0,lfoT0=0,stopTimer=null,startedAt=0;
+function noiseBuf(kind,sec){
+  const sr=ctx.sampleRate,n=sr*sec,b=ctx.createBuffer(2,n,sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,mx=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;let v;
+      if(kind==="white")v=w;
+      else if(kind==="pink"){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;v=b0+b1+b2+b3+b4+b5+b6+w*.5362;b6=w*.115926}
+      else{l=.997*l+w;v=l}
+      d[i]=v;mx=Math.max(mx,Math.abs(v))}
+    const fade=Math.floor(sr*1.5);for(let i=0;i<n;i++)d[i]/=mx;
+    for(let i=0;i<fade;i++){const a=i/fade;d[i]=d[i]*a+d[n-fade+i]*(1-a)} // seamless loop
+  }
+  return b;
+}
+function loop(buf){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.loopEnd=buf.duration-1.5;s.start();return s}
+function gain(v,to){const g=ctx.createGain();g.gain.value=v;if(to)g.connect(to);return g}
+function osc(f,type){const o=ctx.createOscillator();o.type=type||"sine";o.frequency.value=f;o.start();return o}
+const vol=v=>Math.pow(v/100,1.6);
+function setVol(g,v,tc){if(g)g.gain.setTargetAtTime(v,ctx.currentTime,tc||1.2)}
+
+function startLFO(){
+  if(N.lfo){N.lfo.stop();N.lfo.disconnect()}
+  N.lfo=osc(S.breath/60);lfoT0=ctx.currentTime;N.lfo.connect(N.lfoG)
+}
+function schedDelta(from){
+  const now=ctx.currentTime,at=Math.max(from,now);
+  for(const [o,c,k] of [[N.r1,S.carrier,1],[N.r2,S.carrier*1.6,1.5]]){
+    o.frequency.cancelScheduledValues(now);o.frequency.setValueAtTime(o.frequency.value,now);
+    o.frequency.linearRampToValueAtTime(c+stages[0][1]*k,at+2);
+    for(let i=1;i<stages.length;i++)o.frequency.linearRampToValueAtTime(c+stages[i][1]*k,at+stages[i][0]*60);
+  }
+  N.l1.frequency.setTargetAtTime(S.carrier,now,.5);N.l2.frequency.setTargetAtTime(S.carrier*1.6,now,.5);
+}
+function applyLevels(){
+  if(!ctx)return;const now=ctx.currentTime,binOn=now>=tuneEnd-1;
+  setVol(N.oV,vol(S.ocean)*.9);setVol(N.rV,vol(S.rain)*.5);setVol(N.nV,vol(S.noise)*.6);setVol(N.pV,vol(S.pad)*.5);
+  if(binOn){setVol(N.b1V,vol(S.bin)*.35);setVol(N.b2V,$("layer2").checked?vol(S.bin)*.22:0)}
+}
+function setNoise(){
+  if(!ctx)return;if(N.ns){N.ns.stop();N.ns.disconnect()}
+  N.ns=loop(N.buf[$("ntype").value]);N.ns.connect(N.nV)
+}
+function setTimer(){
+  if(!ctx)return;clearTimeout(stopTimer);const now=ctx.currentTime,m=+$("timer").value;
+  N.m.gain.cancelScheduledValues(now);N.m.gain.setTargetAtTime(1,now,.5);
+  if(m>0){const end=now+m*60,f=Math.min(60,m*60/3);
+    N.m.gain.setValueAtTime(1,end-f);N.m.gain.linearRampToValueAtTime(0.0001,end);
+    stopTimer=setTimeout(stop,m*60*1000+500)}
+}
+async function start(){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=6;comp.connect(ctx.destination);
+  N.m=gain(0,comp);N.m.gain.setTargetAtTime(1,ctx.currentTime,1.5);
+  N.buf={brown:noiseBuf("brown",23),pink:noiseBuf("pink",17),white:noiseBuf("white",13)};
+  // ocean: brown noise, softened, swelling with the breath
+  N.oV=gain(0,N.m);N.oA=gain(.45,N.oV);N.lfoG=gain(.42,N.oA.gain);
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=750;lp.connect(N.oA);loop(N.buf.brown).connect(lp);startLFO();
+  // rain: high white noise
+  N.rV=gain(0,N.m);const hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=1800;hp.connect(N.rV);loop(N.buf.white).connect(hp);
+  // noise bed
+  N.nV=gain(0,N.m);setNoise();
+  // pad: low open fifth with slow movement
+  N.pV=gain(0,N.m);const pg=gain(.12,N.pV),pl=gain(.03,pg.gain);osc(1/40).connect(pl);
+  [[55,1],[82.41,.6],[110,.45],[164.81,.2]].forEach(([f,a])=>{const g=gain(a,pg);osc(f).connect(g)});
+  // binaural layers
+  const mk=c=>{const mg=ctx.createChannelMerger(2),l=osc(c),r=osc(c);l.connect(mg,0,0);r.connect(mg,0,1);return [mg,l,r]};
+  let mg;[mg,N.l1,N.r1]=mk(S.carrier);N.b1V=gain(0,N.m);mg.connect(N.b1V);
+  [mg,N.l2,N.r2]=mk(S.carrier*1.6);N.b2V=gain(0,N.m);mg.connect(N.b2V);
+  // Cluck Tuning drone first
+  t0=ctx.currentTime;startedAt=t0;const tu=S.tuning*60;tuneEnd=t0+tu;
+  N.dV=gain(0,N.m);const vib=gain(.4,null);
+  [[120,.22],[240,.08],[360,.035]].forEach(([f,a],i)=>{const o=osc(f,"sine"),g=gain(a,N.dV);o.connect(g);if(i===0){const v=osc(.25);v.connect(vib);vib.connect(o.frequency)}});
+  if(tu>0){N.dV.gain.setValueAtTime(0,t0);N.dV.gain.linearRampToValueAtTime(1,t0+4);N.dV.gain.setValueAtTime(1,tuneEnd-6);N.dV.gain.linearRampToValueAtTime(0,tuneEnd)}
+  manual=false;schedDelta(tuneEnd);
+  applyLevels();
+  if(tu>0)setTimeout(()=>{if(ctx)applyLevels()},Math.max(0,(tu-1)*1000));
+  setTimer();
+  $("egg").classList.add("on");$("eggtxt").textContent="■";draw();
+}
+function stop(){
+  if(!ctx)return;clearTimeout(stopTimer);const c=ctx;ctx=null;N={};
+  try{c.close()}catch(e){}
+  $("egg").classList.remove("on");$("eggtxt").textContent="▶";$("egg").style.transform="";$("cue").textContent=tr("start");$("stat").textContent="";
+}
+$("egg").addEventListener("click",()=>{ctx?stop():start().catch(()=>{ctx=null})});
+
+// ---------- visuals ----------
+function waves(ph){
+  for(const [id,amp,off,sp] of [["w1",18,90,1],["w2",12,130,.7]]){
+    let d="M0 200 L0 "+off;for(let x=0;x<=1200;x+=40){d+=" L"+x+" "+(off+Math.sin(x/140+ph*sp)*amp+Math.sin(x/53-ph*sp*.6)*amp*.35).toFixed(1)}
+    $(id).setAttribute("d",d+" L1200 200 Z")}
+}
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function draw(){
+  if(!ctx){waves(0);return}
+  const now=ctx.currentTime,ph=2*Math.PI*(S.breath/60)*(now-lfoT0),s=Math.sin(ph);
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("egg").style.transform=still?"":"scale("+(1+.09*s).toFixed(3)+")";
+  if(!still)waves(now*.6);
+  $("cue").textContent=now<tuneEnd?tr("tuneCue"):(Math.cos(ph)>0?tr("in"):tr("out"));
+  const d=N.r1.frequency.value-N.l1.frequency.value;
+  let st=tr("elapsed")+" "+fmt(now-startedAt);
+  if(S.bin>0)st+=" · Δ "+d.toFixed(1)+" Hz – "+T[lang].bands[bandOf(d)]+(manual?" ("+tr("manual")+")":"");
+  const m=+$("timer").value;if(m>0)st+=" · "+fmt(m*60-(now-startedAt))+" "+tr("left");
+  $("stat").textContent=st;
+  requestAnimationFrame(draw);
+}
+
+// ---------- UI ----------
+function render(){
+  document.documentElement.lang=lang;$("lang").textContent=lang==="da"?"EN":"DA";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));
+  $("presets").innerHTML=P.map(p=>'<button type="button" data-p="'+p.id+'" aria-pressed="'+(p.id===cur)+'">'+p[lang]+'</button>').join("");
+  const p=P.find(x=>x.id===cur);$("pdesc").textContent=p?(lang==="da"?p.dd:p.de):"";
+  out();if(!ctx)$("cue").textContent=tr("start");
+}
+function out(){
+  for(const k of keys)$(k).value=S[k]??$(k).value;
+  $("ntype").value=S.ntype;$("layer2").checked=!!S.layer2;$("timer").value=String(S.timer||0);
+  const pct=v=>v>0?v+" %":tr("off");
+  $("oOcean").textContent=pct(S.ocean);$("oRain").textContent=pct(S.rain);$("oPad").textContent=pct(S.pad);$("oBin").textContent=pct(S.bin);
+  $("oDelta").textContent=(+$("delta").value).toFixed(1)+" Hz";$("band").textContent=T[lang].bands[bandOf(+$("delta").value)];
+  $("oCarrier").textContent=S.carrier+" Hz";$("oTuning").textContent=S.tuning>0?S.tuning+" "+tr("min"):tr("off");$("oBreath").textContent=S.breath;
+}
+function usePreset(id){
+  const p=P.find(x=>x.id===id);if(!p)return;cur=id;stages=p.st;manual=false;Object.assign(S,p.s);S.delta=p.st[0][1];
+  render();saved();
+  if(ctx){setNoise();startLFO();schedDelta(Math.max(tuneEnd,ctx.currentTime));applyLevels();setTimer()}
+}
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)usePreset(b.dataset.p)});
+$("lang").addEventListener("click",()=>{lang=lang==="da"?"en":"da";render();saved()});
+for(const k of keys)$(k).addEventListener("input",()=>{
+  S[k]=+$(k).value;out();saved();if(!ctx)return;
+  if(k==="breath")startLFO();
+  else if(k==="delta"||k==="carrier"){manual=k==="delta"||manual;if(k==="delta")stages=[[0,S.delta]];schedDelta(Math.max(tuneEnd,ctx.currentTime))}
+  else applyLevels();
+});
+$("ntype").addEventListener("change",()=>{S.ntype=$("ntype").value;saved();setNoise()});
+$("layer2").addEventListener("change",()=>{S.layer2=$("layer2").checked;saved();applyLevels()});
+$("timer").addEventListener("change",()=>{S.timer=+$("timer").value;saved();setTimer()});
+
+const boot=d=>{if(d&&d.S){Object.assign(S,d.S);cur=d.cur||cur;lang=d.lang||lang}
+  const p=P.find(x=>x.id===cur);if(p)stages=S.delta?[[0,S.delta]].concat(p.st.slice(1)):p.st;if(S.delta==null)S.delta=stages[0][1];render();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>

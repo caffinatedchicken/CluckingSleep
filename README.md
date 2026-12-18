@@ -1,0 +1,40 @@
+# Clucking Sleep – Hen Zen
+
+**A meditative sound app that makes everything live in your browser.** Ocean waves that breathe with you, rain, brown/pink/white noise, a soft pad, a warm hum tone to start with, and binaural tones that glide slowly between states. No sound files, no network, no accounts, no telemetry.
+
+Part of **The BAWK Collective**. WE ARE THE BAWK. *Resistance is fowl-tile.*
+
+*Dansk nedenfor.*
+
+## Use it
+Open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) and tap the egg. That is all – it is one self-contained file.
+
+## The egg scale (presets)
+| Preset | What it is |
+|---|---|
+| 🥚 Raw Egg | light and awake, alpha |
+| Soft Boiled | calm and soft – good under audiobooks |
+| Hard Boiled | steady theta for meditation, starts with Cluck Tuning |
+| 🍳 Fried Egg | intense: two layers, more movement |
+| Deep Fried | the deepest: a long glide towards delta, for the night |
+| 🚀 Eggstronaut | a long journey: alpha → theta → delta |
+| Scrambled | several layers, tones up front – mind melter |
+| Hen Nap | a 10-minute break |
+| Under music | low ocean and a soft pad – for post-rock, no binaural |
+
+- **Cluck Tuning:** a warm drone to hum along with at the start (0–10 min), then the tones fade in.
+- **Breathing:** the egg swells and the waves roll in as you breathe in; pace adjustable (default 6 per minute).
+- **Sleep timer:** fades everything out gently.
+- Danish and English; settings are remembered in your browser only.
+
+## Honest notes
+- Mood and calm – **not medicine**. Research on binaural beats and the brain is mixed; Clucking Sleep makes no claims about sleep, focus or brain states.
+- Binaural tones only work in **headphones**.
+- Phones may stop browser audio when the screen locks – keep the screen on while it plays.
+- Inspired by layered binaural meditation recordings; its own technique, sounds and names. Not affiliated with any trademark holder.
+
+## Dansk
+**En meditativ lydapp, der laver al lyd live i browseren:** havbølger der ånder med dig, regn, brun/pink/hvid støj, en blød flade, en varm brummetone at starte med (Cluck Tuning) og binaurale toner, der glider roligt mellem tilstande. Ingen lydfiler, intet netværk, ingen konti, ingen telemetri. Åbn `index.html` og tryk på ægget. Stemning og ro – ikke medicin. Binaurale toner kræver hovedtelefoner.
+
+## License
+GPLv3 – see [LICENSE](LICENSE). Fork it, change it, carry it on; please give a redistributed fork its own name.
