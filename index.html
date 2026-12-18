@@ -53,6 +53,7 @@ h2{font-size:15px;font-weight:800;color:var(--mute);margin:22px 0 10px}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .row output{color:var(--sea);font-weight:800}
 input[type=range]{width:100%;accent-color:var(--yolk);height:44px}
+.card>select{width:100%;margin-top:4px}
 select{background:#10283a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
 label.chk{display:flex;gap:10px;align-items:center;min-height:44px}
 .note{font-size:13px;color:var(--mute);margin:4px 0 0}
@@ -74,8 +75,8 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);f
   <h2 data-t="tones"></h2>
   <div class="grid">
     <div class="card"><div class="row"><span data-t="bin"></span><output id="oBin"></output></div><input id="bin" type="range" min="0" max="100"><p class="note" data-t="phones"></p></div>
-    <div class="card"><div class="row"><span data-t="delta"></span><output id="oDelta"></output></div><input id="delta" type="range" min="1" max="40" step="0.5"><p class="note" id="band"></p></div>
-    <div class="card"><div class="row"><span data-t="carrier"></span><output id="oCarrier"></output></div><input id="carrier" type="range" min="100" max="400" step="5"><label class="chk"><input id="layer2" type="checkbox"> <span data-t="layer2"></span></label></div>
+    <div class="card"><div class="row"><span data-t="delta"></span><output id="oDelta"></output></div><input id="delta" type="range" min="1" max="40" step="0.01"><select id="dpick" aria-label="Δ"><option value="" data-t="known"></option><option value="2">2 Hz – delta</option><option value="4">4 Hz – theta</option><option value="6">6 Hz – theta</option><option value="7.83">7.83 Hz – Schumann</option><option value="10">10 Hz – alpha</option><option value="14">14 Hz – beta</option><option value="40">40 Hz – gamma</option></select><p class="note" id="band"></p></div>
+    <div class="card"><div class="row"><span data-t="carrier"></span><output id="oCarrier"></output></div><input id="carrier" type="range" min="100" max="600" step="0.1"><select id="cpick" aria-label="Hz"><option value="" data-t="known"></option><option value="111">111 Hz</option><option value="136.1">136.1 Hz – Om</option><option value="174">174 Hz – solfeggio</option><option value="285">285 Hz – solfeggio</option><option value="396">396 Hz – solfeggio</option><option value="417">417 Hz – solfeggio</option><option value="432">432 Hz</option><option value="528">528 Hz – solfeggio</option></select><p class="note" data-t="knownnote"></p><label class="chk"><input id="layer2" type="checkbox"> <span data-t="layer2"></span></label></div>
   </div>
 
   <h2 data-t="session"></h2>
@@ -90,9 +91,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);f
 <script>
 {
 const T={
-da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
+da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",known:"Kendte frekvenser …",knownnote:"Frekvenser folk har eksperimenteret med. De fleste påstande om dem er ikke dokumenteret – brug dem fordi de lyder rart.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
 bands:["delta – dyb søvn","theta – drømmende","alpha – rolig og vågen","beta – vågen","gamma"]},
-en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
+en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",known:"Known frequencies …",knownnote:"Frequencies people have experimented with. Most claims about them are not documented – use them because they sound nice.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
 bands:["delta – deep sleep","theta – dreamy","alpha – calm and awake","beta – alert","gamma"]}};
 // stages: [minutes from end of tuning, Δ]
 const P=[
@@ -239,8 +240,8 @@ function out(){
   $("ntype").value=S.ntype;$("layer2").checked=!!S.layer2;$("timer").value=String(S.timer||0);
   const pct=v=>v>0?v+" %":tr("off");
   $("oOcean").textContent=pct(S.ocean);$("oRain").textContent=pct(S.rain);$("oPad").textContent=pct(S.pad);$("oBin").textContent=pct(S.bin);
-  $("oDelta").textContent=(+$("delta").value).toFixed(1)+" Hz";$("band").textContent=T[lang].bands[bandOf(+$("delta").value)];
-  $("oCarrier").textContent=S.carrier+" Hz";$("oTuning").textContent=S.tuning>0?S.tuning+" "+tr("min"):tr("off");$("oBreath").textContent=S.breath;
+  {const dv=+$("delta").value;$("oDelta").textContent=(Number.isInteger(dv*2)?dv.toFixed(1):dv.toFixed(2))+" Hz"}$("band").textContent=T[lang].bands[bandOf(+$("delta").value)];
+  $("oCarrier").textContent=(+S.carrier).toFixed(Number.isInteger(+S.carrier)?0:1)+" Hz";$("oTuning").textContent=S.tuning>0?S.tuning+" "+tr("min"):tr("off");$("oBreath").textContent=S.breath;
 }
 function usePreset(id){
   const p=P.find(x=>x.id===id);if(!p)return;cur=id;stages=p.st;manual=false;Object.assign(S,p.s);S.delta=p.st[0][1];
@@ -255,6 +256,7 @@ for(const k of keys)$(k).addEventListener("input",()=>{
   else if(k==="delta"||k==="carrier"){manual=k==="delta"||manual;if(k==="delta")stages=[[0,S.delta]];schedDelta(Math.max(tuneEnd,ctx.currentTime))}
   else applyLevels();
 });
+for(const [pk,k] of [["dpick","delta"],["cpick","carrier"]])$(pk).addEventListener("change",()=>{const v=$(pk).value;if(!v)return;$(k).value=v;$(k).dispatchEvent(new Event("input"));$(pk).value=""});
 $("ntype").addEventListener("change",()=>{S.ntype=$("ntype").value;saved();setNoise()});
 $("layer2").addEventListener("change",()=>{S.layer2=$("layer2").checked;saved();applyLevels()});
 $("timer").addEventListener("change",()=>{S.timer=+$("timer").value;saved();setTimer()});
