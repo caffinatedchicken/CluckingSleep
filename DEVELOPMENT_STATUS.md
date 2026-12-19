@@ -1,5 +1,11 @@
 # Development status
 
+## 0.4.0 – closer, slower, less predictable + your own sound (2026-12-19)
+- ASMR tuned after what makes good ear-to-ear videos work (owner's reference: binaural "ear" ASMR): sources now 12–19 cm from the head centre (just outside the ear) instead of 20–30 cm; a low-shelf "proximity" warmth on the ASMR bus; hair strokes in two layers (crisp nails 5–8 kHz + softer scalp body 2–3 kHz, dense and sparse grain textures); phrases either stay by one ear and swell/fade, or **travel slowly from one ear over the top of the head to the other**; pauses mostly short, 20 % long expectant silences.
+- New: **Slow scalp massage**.
+- New: **Your own sound** – pick an audio file; it stays on the machine (decoded locally, never sent). *Endless* mode finds the separate sounds (onset detection on a 10 ms energy envelope) and shuffles them forever at random spots close to the head; *loop* mode plays it as is. Synthetic ASMR pauses while your own sound shuffles. Volume follows the ASMR slider.
+- **Tested in headless Chrome:** every ASMR type, own file (test clip: 8 pieces found), loop/shuffle switching, restart, full regression – no errors. Not yet listened to.
+
 ## 0.3.0 – ASMR close to the ear (2026-12-19 morning)
 - New layer **ASMR – close to the ear** with hair scratching (grain-textured strokes, 3.2–5.8 kHz, in groups of 2–5, owner's trigger), finger tapping (decaying wood-like tones + click), soft brush (pink-noise swishes crossing the head) and pencil writing. Placed with the browser's **HRTF 3D panner** 0.2–0.3 m from the head and moving during each stroke. Preset **Morning ASMR**. Mouth sounds deliberately not synthesised.
 - **Tested in headless Chrome:** all four ASMR types while playing, the new preset, everything else as before – no errors. Not yet listened to.
