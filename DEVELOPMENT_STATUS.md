@@ -1,5 +1,11 @@
 # Development status
 
+## 0.5.1 – louder choir, single mantras, own fire layer (2026-12-19)
+- Choir about twice as loud (owner: the other layers drowned it).
+- Each bija mantra can be chosen alone (LAM, VAM, RAM, YAM, HAM, OM at its own pitch).
+- Fire is its own layer, so it can play together with nature: campfire outdoors, fireplace indoors (small room reverb), dying embers. New engine: flickering roar, sap hiss, clustered crackles, log pops with a thump and sparks, settling logs. The nature list's fire uses the same engine.
+- Tested headless (t7 + t3/t4/t5), no page errors.
+
 ## 0.5.0 – choir and chants (2026-12-19)
 - New layer: formant-synthesised voices (several detuned voices through three "mouth" filters) in a generated 5.5 s stone-hall reverb.
 - Types: chakra journey (LAM 131 Hz → VAM → RAM → YAM → HAM → OM 220 Hz, 2 min each, then silence; the cue line shows the current chakra), monks OM, AUM with choir, choir AH, throat singing (bandpass sweeping the harmonics).

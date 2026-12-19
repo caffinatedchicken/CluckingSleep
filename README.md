@@ -27,7 +27,8 @@ Or open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) a
 
 - **Cluck Tuning:** a warm drone to hum along with at the start (0–10 min), then the tones fade in.
 - **Breathing:** the egg swells and the waves roll in as you breathe in; pace adjustable (default 6 per minute).
-- **Choir and chants:** synthetic monks and choir in a stone hall – OM, AUM, AH, throat singing with overtones, or the chakra journey. Sing or hum along.
+- **Choir and chants:** synthetic monks and choir in a stone hall – OM, AUM, AH, throat singing with overtones, or the chakra journey – or one mantra on its own. Sing or hum along.
+- **Campfire and fireplace:** its own layer with crackles, pops and a flickering roar – mix it with rain, forest or the ocean.
 - **Sleep timer:** fades everything out gently.
 - Danish and English; settings are remembered in your browser only.
 
