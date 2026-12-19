@@ -3,7 +3,7 @@
 ## 0.4.1 – hair scratching rebuilt (2026-12-19)
 - Owner: "scratching is not good enough" (rest good). Cause: it was shaped noise → sounded like hiss. Now: a bank of 48 pre-rendered finger motions, each a burst of hundreds of tiny sharp clicks (hair strands rubbing; Poisson density 900–2800/s, denser mid-motion, occasional louder strand) + a little "fur", high-passed; played as **back-and-forth scratches at 5–8 Hz**, the forward motion brighter than the return, with a 6 mm positional shift between directions. Single-ear clusters or bursts travelling over the head.
 - Checked repos the owner found: deep-asmr/DeepASMR – 3-day hackathon GAN on crawled YouTube audio, no licence, no hair category → nothing usable.
-- **Tested in headless Chrome:** no errors. Not yet listened to.
+- **Tested in headless Chrome:** no errors. **Owner listened (11:50): "significantly better – can hear the hair now".**
 
 ## 0.4.0 – closer, slower, less predictable + your own sound (2026-12-19)
 - ASMR tuned after what makes good ear-to-ear videos work (owner's reference: binaural "ear" ASMR): sources now 12–19 cm from the head centre (just outside the ear) instead of 20–30 cm; a low-shelf "proximity" warmth on the ASMR bus; hair strokes in two layers (crisp nails 5–8 kHz + softer scalp body 2–3 kHz, dense and sparse grain textures); phrases either stay by one ear and swell/fade, or **travel slowly from one ear over the top of the head to the other**; pauses mostly short, 20 % long expectant silences.
