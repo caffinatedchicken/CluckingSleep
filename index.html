@@ -241,6 +241,26 @@ function grains(sec,gMin,gMax,gapMax){ // noise broken into tiny grains: the "sc
     for(let k=0;k<len&&i<n;k++,i++){const w=Math.sin(Math.PI*k/len);d[i]=(Math.random()*2-1)*a*w}i+=gap}
   return b}
 const R=(a,b)=>a+Math.random()*(b-a);
+function scratchBank(){ // 48 pre-rendered finger motions: crackling hair-strand friction, not hiss
+  const sr=ctx.sampleRate,bank=[];
+  for(let m=0;m<48;m++){const len=Math.floor(sr*R(.04,.11)),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0),dens=R(900,2800),bright=R(.45,.8);
+    let i=Math.floor(-Math.log(1-Math.random())*sr/dens);
+    while(i<len-4){const u=i/len,env=Math.pow(Math.sin(Math.PI*u),1.3),a=env*Math.pow(Math.random(),2)*(Math.random()<.07?2.6:1)*(Math.random()<.5?-1:1);
+      d[i]+=a;d[i+1]-=a*bright;d[i+2]+=a*bright*.45;d[i+3]-=a*.15; // a tiny, sharp click
+      i+=1+Math.floor(-Math.log(1-Math.random())*sr/(dens*(.4+env)))}
+    for(let k=0;k<len;k++)d[k]+=(Math.random()*2-1)*.05*Math.sin(Math.PI*k/len); // a little "fur"
+    let px=0,py=0,mx=1e-9;for(let k=0;k<len;k++){const y=.94*(py+d[k]-px);px=d[k];py=y;d[k]=y;mx=Math.max(mx,Math.abs(y))} // high-pass ~400 Hz
+    for(let k=0;k<len;k++)d[k]*=.9/mx;bank.push(b)}
+  return bank}
+// one scratch: fingers going back and forth at 5–8 Hz, each motion a burst of strand crackle
+function scratch(pos,t,count,rate,amp,drift){
+  const step=1/rate;let x=pos[0],y=pos[1],z=pos[2];
+  for(let k=0;k<count;k++){const b=N.bank[Math.floor(Math.random()*N.bank.length)],fwd=k%2===0,
+      p=near(x+(fwd?.006:-.006),y+R(-.004,.004),z+(fwd?.004:-.004)),lp=filt("lowpass",fwd?R(9500,12000):R(6000,8000)),g=gain(0,p),src=ctx.createBufferSource(),
+      a=amp*Math.pow(Math.sin(Math.PI*(k+.5)/count),.5)*R(.75,1.1),tt=t+k*step*R(.9,1.1);
+    src.buffer=b;src.connect(lp);lp.connect(g);g.gain.setValueAtTime(a,tt);src.start(tt);
+    if(drift){x+=drift[0];y+=drift[1];z+=drift[2]}}
+  return count*step}
 // a spot right by one ear (x: right +, y: up, z: behind +). The ear itself is ~0.09 m from the centre.
 function earSpot(side){return [side*R(.12,.19),R(-.03,.09),R(-.07,.07)]}
 function stroke(buf,f,q,dur,amp,from,to,t,soft){ // one textured stroke moving from -> to
@@ -253,8 +273,18 @@ function hairStroke(pos,to,t,dur,amp){
   stroke(Math.random()<.5?N.scrD:N.scrS,R(1900,3000),.8,dur,amp*.45,pos,to,t,true)}
 function asmrPhrase(){ // returns its length in seconds
   if(!ctx||!N.aBus)return 1;const type=S.atype;let t=ctx.currentTime+.05;const t0=t,side=Math.random()<.5?-1:1;
-  if(type==="hair"||type==="massage"){
-    const slow=type==="massage",travel=Math.random()<(slow?.5:.35);
+  if(type==="hair"){
+    if(Math.random()<.35){ // travel: scratch bursts moving from one ear over the top to the other
+      const n=3+Math.floor(R(0,4)),from=earSpot(side),to=earSpot(-side);
+      for(let i=0;i<n;i++){const u=i/(n-1),arc=Math.sin(Math.PI*u),pos=[from[0]+(to[0]-from[0])*u,.05+arc*.12,from[2]+(to[2]-from[2])*u-arc*.03];
+        t+=scratch(pos,t,4+Math.floor(R(0,5)),R(5,8),1.1*R(.75,1.05),[(to[0]-from[0])/(n*8),0,0])+R(.05,.25)}
+    }else{ // stay by one ear: 1–3 scratches, a short breath between them
+      const n=1+Math.floor(R(0,3)),spot=earSpot(side);
+      for(let i=0;i<n;i++){const pos=[spot[0]+R(-.015,.015),spot[1]+R(-.015,.015),spot[2]+R(-.02,.02)];
+        t+=scratch(pos,t,5+Math.floor(R(0,8)),R(5,8),1.25*R(.7,1.05),null)+R(.15,.6)}}
+  }
+  else if(type==="massage"){
+    const slow=true,travel=Math.random()<.5;
     if(travel){ // a slow journey from one ear, over the top of the head, to the other
       const n=slow?5+Math.floor(R(0,4)):7+Math.floor(R(0,7)),from=earSpot(side),to=earSpot(-side);
       for(let i=0;i<n;i++){const u=i/(n-1),arc=Math.sin(Math.PI*u),pos=[from[0]+(to[0]-from[0])*u,.06+arc*.12,from[2]+(to[2]-from[2])*u-arc*.03],
@@ -349,7 +379,7 @@ async function start(){
   N.rV=gain(0,N.m);N.rTrim=gain(1,null);N.rSrc=loop(N.buf.white);setRain();
   N.xV=gain(0,N.m);N.xIn=gain(1,N.xV);setNature();
   N.aV=gain(0,N.m);N.aBus=filt("lowshelf",220);N.aBus.gain.value=4;N.aBus.connect(N.aV);
-  N.scrD=grains(6,.0015,.006,.004);N.scrS=grains(6,.002,.008,.016);setAsmr();
+  N.scrD=grains(6,.0015,.006,.004);N.scrS=grains(6,.002,.008,.016);N.bank=scratchBank();setAsmr();
   setOwn();
   // noise bed
   N.nV=gain(0,N.m);setNoise();
