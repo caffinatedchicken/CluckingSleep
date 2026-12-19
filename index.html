@@ -71,6 +71,7 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);f
     <div class="card"><div class="row"><span data-t="rain"></span><output id="oRain"></output></div><input id="rain" type="range" min="0" max="100"><select id="rtype"><option value="light" data-t="light"></option><option value="heavy" data-t="heavy"></option><option value="roof" data-t="roof"></option><option value="thunder" data-t="thunder"></option></select></div>
     <div class="card"><div class="row"><span data-t="nature"></span><output id="oNature"></output></div><input id="nature" type="range" min="0" max="100"><select id="xtype"><option value="forest" data-t="forest"></option><option value="waterfall" data-t="waterfall"></option><option value="tunnel" data-t="tunnel"></option><option value="city" data-t="city"></option><option value="road" data-t="road"></option><option value="fire" data-t="fire"></option><option value="castle" data-t="castle"></option><option value="crickets" data-t="crickets"></option><option value="ship" data-t="ship"></option><option value="purr" data-t="purr"></option></select></div>
     <div class="card"><div class="row"><span data-t="asmr"></span><output id="oAsmr"></output></div><input id="asmr" type="range" min="0" max="100"><select id="atype"><option value="hairsoft" data-t="hairsoft"></option><option value="hair" data-t="hair"></option><option value="massage" data-t="massage"></option><option value="tap" data-t="tap"></option><option value="brush" data-t="brush"></option><option value="pencil" data-t="pencil"></option></select><p class="note" data-t="asmrnote"></p></div>
+    <div class="card"><div class="row"><span data-t="chant"></span><output id="oChant"></output></div><input id="chant" type="range" min="0" max="100"><select id="ctype"><option value="chakra" data-t="cchakra"></option><option value="om" data-t="com"></option><option value="aum" data-t="caum"></option><option value="ah" data-t="cah"></option><option value="overtone" data-t="covertone"></option></select><p class="note" data-t="chantnote"></p></div>
     <div class="card"><div class="row"><span data-t="own"></span></div><input id="ownfile" type="file" accept="audio/*" aria-label="file"><select id="omode"><option value="shuffle" data-t="oshuffle"></option><option value="loop" data-t="oloop"></option></select><p class="note" id="ownInfo"></p><p class="note" data-t="ownnote"></p></div>
     <div class="card"><div class="row"><span data-t="noise"></span><select id="ntype"><option value="brown" data-t="brown"></option><option value="pink" data-t="pink"></option><option value="white" data-t="white"></option></select></div><input id="noise" type="range" min="0" max="100"></div>
     <div class="card"><div class="row"><span data-t="pad"></span><output id="oPad"></output></div><input id="pad" type="range" min="0" max="100"><p class="note" data-t="padnote"></p></div>
@@ -95,9 +96,9 @@ footer{max-width:1100px;margin:10px auto 30px;padding:0 18px;color:var(--mute);f
 <script>
 {
 const T={
-da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",nature:"Natur og steder",calm:"Rolige bølger (følger åndedrættet)",lap:"Skvulp ved bredden",storm:"Storm på havet",light:"Let regn",heavy:"Kraftig regn",roof:"Regn på taget",thunder:"Regn med torden",forest:"Skov med fugle",waterfall:"Vandfald",tunnel:"Vindhyl i tunnel",city:"Fjern by om natten",asmr:"ASMR – tæt på øret",hair:"Hår – sprødt kradsen",hairsoft:"Hår – blødt og silkeagtigt",massage:"Langsom hovedbundsmassage",own:"Din egen lyd",oshuffle:"Uendelig – bland stykkerne rundt om hovedet",oloop:"Afspil i løkke",ownnote:"Filen bliver på din maskine og sendes ingen steder. Vælg den igen næste gang. Lydstyrke: ASMR-skyderen.",ownFound:"Fandt %d stykker – de blandes i det uendelige.",ownLooping:"Afspiller i løkke.",ownBad:"Kunne ikke læse filen som lyd.",ownReady:"Klar – tryk på ægget.",tap:"Fingre der tapper",brush:"Blød pensel",pencil:"Blyant der skriver",asmrnote:"Lydene bevæger sig rundt om hovedet. Bedst i hovedtelefoner.",road:"Biler der kører forbi",fire:"Pejs med knitren",castle:"Borg – stenhal med vind og dryp",crickets:"Sommernat med græshopper",ship:"Rumskib – maskinrummet",purr:"Kat der spinder",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",known:"Kendte frekvenser …",knownnote:"Frekvenser folk har eksperimenteret med. De fleste påstande om dem er ikke dokumenteret – brug dem fordi de lyder rart.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
+da:{presets:"Æggeskalaen",layers:"Lyde",tones:"Toner",session:"Session",ocean:"Havbølger",rain:"Regn",nature:"Natur og steder",calm:"Rolige bølger (følger åndedrættet)",lap:"Skvulp ved bredden",storm:"Storm på havet",light:"Let regn",heavy:"Kraftig regn",roof:"Regn på taget",thunder:"Regn med torden",forest:"Skov med fugle",waterfall:"Vandfald",tunnel:"Vindhyl i tunnel",city:"Fjern by om natten",asmr:"ASMR – tæt på øret",hair:"Hår – sprødt kradsen",hairsoft:"Hår – blødt og silkeagtigt",massage:"Langsom hovedbundsmassage",own:"Din egen lyd",chant:"Kor og chants",cchakra:"Chakra-rejse: LAM → OM",com:"Munke – OM",caum:"AUM med kor",cah:"Kor – AH",covertone:"Strubesang (overtoner)",chantnote:"Syntetiske stemmer i en stor stenhal. Syng eller brum med.",chakras:["LAM – rod","VAM – sakral","RAM – solar plexus","YAM – hjerte","HAM – hals","OM – pande","Stilhed – krone"],oshuffle:"Uendelig – bland stykkerne rundt om hovedet",oloop:"Afspil i løkke",ownnote:"Filen bliver på din maskine og sendes ingen steder. Vælg den igen næste gang. Lydstyrke: ASMR-skyderen.",ownFound:"Fandt %d stykker – de blandes i det uendelige.",ownLooping:"Afspiller i løkke.",ownBad:"Kunne ikke læse filen som lyd.",ownReady:"Klar – tryk på ægget.",tap:"Fingre der tapper",brush:"Blød pensel",pencil:"Blyant der skriver",asmrnote:"Lydene bevæger sig rundt om hovedet. Bedst i hovedtelefoner.",road:"Biler der kører forbi",fire:"Pejs med knitren",castle:"Borg – stenhal med vind og dryp",crickets:"Sommernat med græshopper",ship:"Rumskib – maskinrummet",purr:"Kat der spinder",noise:"Støj",brown:"Brun",pink:"Pink",white:"Hvid",pad:"Blød flade",padnote:"En dyb, rolig akkord – god under musik.",bin:"Binaurale toner",phones:"Kræver hovedtelefoner.",delta:"Forskel (Δ)",carrier:"Grundtone",layer2:"Andet lag (dybere og mere bevægelse)",tuning:"Cluck Tuning",tuningnote:"Brum med på tonen i starten. 0 = fra.",breath:"Åndedræt pr. minut",breathnote:"Bølgerne og ægget følger tempoet.",timer:"Søvntimer",timernote:"Fader alt roligt ud til sidst.",known:"Kendte frekvenser …",knownnote:"Frekvenser folk har eksperimenteret med. De fleste påstande om dem er ikke dokumenteret – brug dem fordi de lyder rart.",honest:"Stemning og ro – ikke medicin. Binaurale toner virker kun i hovedtelefoner, og forskningen i effekter på hjernen er blandet. Al lyd laves live i din browser; intet sendes nogen steder. Et BAWK-projekt. Resistance is fowl-tile.",in:"Ånd ind",out:"Ånd ud",tuneCue:"Brum med på tonen …",start:"Tryk på ægget for at starte",manual:"manuel",left:"tilbage",elapsed:"spillet",min:"min",off:"fra",
 bands:["delta – dyb søvn","theta – drømmende","alpha – rolig og vågen","beta – vågen","gamma"]},
-en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",nature:"Nature and places",calm:"Calm waves (follow your breath)",lap:"Lapping at the shore",storm:"Storm at sea",light:"Light rain",heavy:"Heavy rain",roof:"Rain on the roof",thunder:"Rain with thunder",forest:"Forest with birds",waterfall:"Waterfall",tunnel:"Wind howling in a tunnel",city:"Distant city at night",asmr:"ASMR – close to the ear",hair:"Hair – crisp scratching",hairsoft:"Hair – soft and silky",massage:"Slow scalp massage",own:"Your own sound",oshuffle:"Endless – shuffle the pieces around your head",oloop:"Play in a loop",ownnote:"The file stays on your machine and is sent nowhere. Pick it again next time. Volume: the ASMR slider.",ownFound:"Found %d pieces – shuffled endlessly.",ownLooping:"Playing in a loop.",ownBad:"Could not read the file as audio.",ownReady:"Ready – tap the egg.",tap:"Finger tapping",brush:"Soft brush",pencil:"Pencil writing",asmrnote:"The sounds move around your head. Best in headphones.",road:"Cars driving by",fire:"Crackling fireplace",castle:"Castle – stone hall with wind and drips",crickets:"Summer night with crickets",ship:"Spaceship – engine room",purr:"Purring cat",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",known:"Known frequencies …",knownnote:"Frequencies people have experimented with. Most claims about them are not documented – use them because they sound nice.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
+en:{presets:"The egg scale",layers:"Sounds",tones:"Tones",session:"Session",ocean:"Ocean waves",rain:"Rain",nature:"Nature and places",calm:"Calm waves (follow your breath)",lap:"Lapping at the shore",storm:"Storm at sea",light:"Light rain",heavy:"Heavy rain",roof:"Rain on the roof",thunder:"Rain with thunder",forest:"Forest with birds",waterfall:"Waterfall",tunnel:"Wind howling in a tunnel",city:"Distant city at night",asmr:"ASMR – close to the ear",hair:"Hair – crisp scratching",hairsoft:"Hair – soft and silky",massage:"Slow scalp massage",own:"Your own sound",chant:"Choir and chants",cchakra:"Chakra journey: LAM → OM",com:"Monks – OM",caum:"AUM with choir",cah:"Choir – AH",covertone:"Throat singing (overtones)",chantnote:"Synthetic voices in a large stone hall. Sing or hum along.",chakras:["LAM – root","VAM – sacral","RAM – solar plexus","YAM – heart","HAM – throat","OM – third eye","Silence – crown"],oshuffle:"Endless – shuffle the pieces around your head",oloop:"Play in a loop",ownnote:"The file stays on your machine and is sent nowhere. Pick it again next time. Volume: the ASMR slider.",ownFound:"Found %d pieces – shuffled endlessly.",ownLooping:"Playing in a loop.",ownBad:"Could not read the file as audio.",ownReady:"Ready – tap the egg.",tap:"Finger tapping",brush:"Soft brush",pencil:"Pencil writing",asmrnote:"The sounds move around your head. Best in headphones.",road:"Cars driving by",fire:"Crackling fireplace",castle:"Castle – stone hall with wind and drips",crickets:"Summer night with crickets",ship:"Spaceship – engine room",purr:"Purring cat",noise:"Noise",brown:"Brown",pink:"Pink",white:"White",pad:"Soft pad",padnote:"A deep, calm chord – nice under music.",bin:"Binaural tones",phones:"Needs headphones.",delta:"Difference (Δ)",carrier:"Base tone",layer2:"Second layer (deeper, more movement)",tuning:"Cluck Tuning",tuningnote:"Hum along with the tone at the start. 0 = off.",breath:"Breaths per minute",breathnote:"The waves and the egg follow this pace.",timer:"Sleep timer",timernote:"Fades everything out gently at the end.",known:"Known frequencies …",knownnote:"Frequencies people have experimented with. Most claims about them are not documented – use them because they sound nice.",honest:"Mood and calm – not medicine. Binaural tones only work in headphones, and research on effects on the brain is mixed. All sound is made live in your browser; nothing is sent anywhere. A BAWK project. Resistance is fowl-tile.",in:"Breathe in",out:"Breathe out",tuneCue:"Hum along with the tone …",start:"Tap the egg to start",manual:"manual",left:"left",elapsed:"played",min:"min",off:"off",
 bands:["delta – deep sleep","theta – dreamy","alpha – calm and awake","beta – alert","gamma"]}};
 // stages: [minutes from end of tuning, Δ]
 const P=[
@@ -110,14 +111,15 @@ const P=[
 {id:"scram",da:"Røræg",en:"Scrambled",dd:"Flere lag og tonerne fremme. Mind melter.",de:"Several layers, tones up front. Mind melter.",s:{ocean:20,rain:0,noise:10,ntype:"pink",pad:0,bin:55,carrier:230,layer2:true,tuning:2,breath:6,timer:0},st:[[0,7],[8,12],[16,5],[25,9]]},
 {id:"nap",da:"Hønseblund",en:"Hen Nap",dd:"10 minutters pause midt på dagen – med skov og fugle.",de:"A 10-minute break in the middle of the day – with forest and birds.",s:{nature:25,xtype:"forest",ocean:25,rain:0,noise:10,ntype:"pink",pad:0,bin:25,carrier:210,layer2:false,tuning:0,breath:6,timer:10},st:[[0,10],[8,6]]},
 {id:"asmr",da:"🐔 Morgen-ASMR",en:"🐔 Morning ASMR",dd:"Hår der bliver kradset tæt ved øret, med lavt havbrus under. Hovedtelefoner.",de:"Hair scratching close to the ear, low ocean underneath. Headphones.",s:{asmr:75,atype:"hair",ocean:18,otype:"calm",rain:0,noise:0,ntype:"pink",pad:0,bin:0,carrier:200,layer2:false,tuning:0,breath:6,timer:0,nature:0},st:[[0,8]]},
+{id:"chakra",da:"🕉 Chakra-rejse",en:"🕉 Chakra journey",dd:"Munke og kor synger LAM, VAM, RAM, YAM, HAM og OM – to minutter på hver, nedefra og op – og slutter i stilhed.",de:"Monks and choir chant LAM, VAM, RAM, YAM, HAM and OM – two minutes each, bottom to top – ending in silence.",s:{chant:70,ctype:"chakra",ocean:12,otype:"calm",rain:0,noise:6,ntype:"brown",pad:0,bin:0,carrier:200,layer2:false,tuning:0,breath:5,timer:0,nature:0,asmr:0},st:[[0,8]]},
 {id:"music",da:"Under musik",en:"Under music",dd:"Lavt havbrus og en blød tone – til post-rock. Ingen binaurale.",de:"Low ocean and a soft pad – for post-rock. No binaural.",s:{ocean:30,rain:0,noise:0,ntype:"brown",pad:22,bin:0,carrier:200,layer2:false,tuning:0,breath:6,timer:0},st:[[0,8]]},
 ];
 const $=id=>document.getElementById(id);
 let lang=(navigator.language||"").startsWith("da")?"da":"en";
 let cur="raw",stages=P[0].st,manual=false;
-const SEL={otype:"calm",rtype:"light",xtype:"forest",atype:"hair",omode:"shuffle"};
-const S={...P[0].s,nature:0,asmr:0,...SEL};
-const keys=["ocean","rain","noise","pad","bin","carrier","delta","tuning","breath","nature","asmr"];
+const SEL={otype:"calm",rtype:"light",xtype:"forest",atype:"hair",omode:"shuffle",ctype:"chakra"};
+const S={...P[0].s,nature:0,asmr:0,chant:0,...SEL};
+const keys=["ocean","rain","noise","pad","bin","carrier","delta","tuning","breath","nature","asmr","chant"];
 try{const sv=JSON.parse(localStorage.getItem("henzen")||"null");if(sv){Object.assign(S,sv.S||{});cur=sv.cur||cur;lang=sv.lang||lang;}}catch(e){}
 const saved=()=>{try{localStorage.setItem("henzen",JSON.stringify({S,cur,lang}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({S,cur,lang}));
@@ -311,6 +313,46 @@ function asmrPhrase(){ // returns its length in seconds
 // unpredictable pauses: mostly short, sometimes a long, expectant silence
 function asmrLoop(){if(!ctx||!N.tm)return;const len=asmrPhrase(),long=Math.random()<.2;N.tm.asmr=setTimeout(asmrLoop,(len+(long?R(2.5,6):R(.25,1.2)))*1000)}
 function setAsmr(){if(!ctx)return;clearGrp("asmr");if(ownFile&&S.omode==="shuffle")return;N.tm.asmr=setTimeout(asmrLoop,400)}
+// ---- choir and chants: formant synthesis (a tone shaped by "mouth" resonances) in a stone hall ----
+const VOW={a:[[700,1],[1220,.5],[2600,.22]],o:[[450,1],[800,.45],[2600,.12]],u:[[320,1],[870,.3],[2240,.08]],i:[[280,1],[2250,.35],[3000,.2]],e:[[530,1],[1840,.4],[2480,.2]],m:[[250,1],[1100,.06],[2400,.02]]};
+function hall(){if(N.chHall)return N.chHall;const sr=ctx.sampleRate,len=Math.floor(sr*5.5),ir=ctx.createBuffer(2,len,sr);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)*(i<sr*.02?i/(sr*.02):1)}
+  const cv=ctx.createConvolver();cv.buffer=ir;cv.connect(gain(.55,N.cV));return N.chHall=cv}
+function section(base,voices,cents,vol,type){ // several detuned voices through one set of formant filters
+  const sum=gain(1,null),soft=filt("lowpass",4200),out=gain(0,null),fs=[],gs=[],os=[];sum.connect(soft);
+  for(let i=0;i<3;i++){const f=filt("bandpass",VOW.a[i][0],[8,12,14][i]),g=gain(VOW.a[i][1],out);soft.connect(f);f.connect(g);fs.push(f);gs.push(g)}
+  for(let v=0;v<voices;v++){const o=ctx.createOscillator();o.type=type||"sawtooth";o.frequency.value=base;o.detune.value=(v-(voices-1)/2)*cents+R(-3,3);
+    const vb=osc(R(4.3,5.6)),vg=gain(base*R(.003,.007),o.frequency);vb.connect(vg);o.connect(gain(.35/voices,sum));o.start();os.push([o,vb])}
+  out.connect(N.cV);out.connect(hall());
+  return {out,vol,pitch(f,t){for(const [o] of os)o.frequency.setTargetAtTime(f,t,.4)},
+    vowel(v,t,tc){VOW[v].forEach(([f,g],i)=>{fs[i].frequency.setTargetAtTime(f,t,tc);gs[i].gain.setTargetAtTime(g,t,tc)})},
+    stop(){for(const [o,vb] of os){try{o.stop();vb.stop()}catch(e){}}try{out.disconnect()}catch(e){}}}}
+const CHAKRA=[["l",130.81],["v",146.83],["r",164.81],["y",174.61],["h",196],["o",220],[null,0]];
+function chantBreath(){ // one sung breath; returns its length
+  if(!ctx||!N.ch)return 2;const type=S.ctype,t=ctx.currentTime+.05;let len=R(9,13),first="a",cons=null;
+  if(type==="chakra"){const st=Math.min(CHAKRA.length-1,Math.floor((t-N.chStart)/(N.chStage)));N.chIdx=st;const [c,f]=CHAKRA[st];
+    if(!c)return 4; // crown: silence
+    cons=c;N.ch.m.pitch(f,t);N.ch.c.pitch(f*2,t);first=c==="o"?"o":"a"}
+  else if(type==="om")first="o";else if(type==="overtone")first="u";
+  const secs=[N.ch.m,N.ch.c];
+  for(const sc of secs){const pk=sc.vol*(type==="ah"?(sc===N.ch.c?2.2:.9):(sc===N.ch.c?.35:1)),og=sc.out.gain;
+    og.cancelScheduledValues(t);og.setValueAtTime(og.value,t);og.linearRampToValueAtTime(0,t+.1);og.linearRampToValueAtTime(pk,t+1.4);og.setValueAtTime(pk,t+len-2.2);og.linearRampToValueAtTime(0,t+len);
+    // consonant onset: the vowel starts from a nearby mouth shape and opens up
+    const start={l:"i",y:"i",v:"u",r:"e",h:"a",o:"o"}[cons]||first;sc.vowel(start,t,.02);sc.vowel(first,t+.12,.08);
+    if(type==="om"||type==="chakra"){sc.vowel(type==="om"?"o":first,t+.2,.1);sc.vowel("m",t+len*R(.45,.6),.35)}
+    else if(type==="aum"){sc.vowel("o",t+len*.35,.25);sc.vowel("u",t+len*.5,.2);sc.vowel("m",t+len*.62,.3)}
+    else if(type==="overtone")sc.vowel("u",t,.1)}
+  if(cons==="h"){const hp=filt("bandpass",1800,.8);hp.connect(N.cV);hp.connect(hall());burst(N.buf.white,hp,.3,(g,t0)=>{g.setValueAtTime(0,t0);g.linearRampToValueAtTime(.25,t0+.04);g.linearRampToValueAtTime(0,t0+.22)})}
+  return len}
+function chantLoop(){if(!ctx||!N.tm)return;const len=chantBreath();N.tm.chant=setTimeout(chantLoop,(len+R(1.6,3))*1000)}
+function setChant(){
+  if(!ctx)return;clearGrp("chant");if(N.ch){N.ch.m.stop();N.ch.c.stop();if(N.ch.ot)N.ch.ot.forEach(x=>{try{x.stop?x.stop():0;x.disconnect()}catch(e){}})}
+  const ov=S.ctype==="overtone";
+  N.ch={m:section(ov?110:123.47,ov?2:5,ov?4:9,ov?.9:.8),c:section(ov?220:246.94,ov?1:4,12,ov?0:.6,"triangle")};
+  if(ov){ // a narrow resonance sliding over the harmonics: the whistling "melody" of throat singing
+    const src=ctx.createOscillator();src.type="sawtooth";src.frequency.value=110;src.start();const bp=filt("bandpass",1200,32),g=gain(0,null),sw=drift(61,3,8),sg=gain(700,bp.frequency);
+    src.connect(bp);bp.connect(g);sw.connect(sg);g.connect(N.cV);g.connect(hall());N.ch.ot=[src,sw,g,sg];g.gain.setTargetAtTime(.5,ctx.currentTime,2)}
+  N.chStart=ctx.currentTime;N.chStage=120;N.chIdx=0;N.tm.chant=setTimeout(chantLoop,300)}
 // ---- your own sound: stays on this machine, never uploaded ----
 let ownFile=null;
 function sliceOwn(buf){ // find the separate sounds (onsets) in a clip
@@ -355,7 +397,7 @@ function setNature(){
 }
 function applyLevels(){
   if(!ctx)return;const now=ctx.currentTime,binOn=now>=tuneEnd-1;
-  setVol(N.oV,vol(S.ocean)*.9);setVol(N.xV,vol(S.nature)*.7);setVol(N.aV,vol(S.asmr)*.9);setVol(N.rV,vol(S.rain)*.5*(N.rTrim?N.rTrim.gain.value:1));setVol(N.nV,vol(S.noise)*.6);setVol(N.pV,vol(S.pad)*.5);
+  setVol(N.oV,vol(S.ocean)*.9);setVol(N.xV,vol(S.nature)*.7);setVol(N.aV,vol(S.asmr)*.9);setVol(N.cV,vol(S.chant||0)*2.6);setVol(N.rV,vol(S.rain)*.5*(N.rTrim?N.rTrim.gain.value:1));setVol(N.nV,vol(S.noise)*.6);setVol(N.pV,vol(S.pad)*.5);
   if(binOn){setVol(N.b1V,vol(S.bin)*.35);setVol(N.b2V,$("layer2").checked?vol(S.bin)*.22:0)}
 }
 function setNoise(){
@@ -382,6 +424,7 @@ async function start(){
   N.xV=gain(0,N.m);N.xIn=gain(1,N.xV);setNature();
   N.aV=gain(0,N.m);N.aBus=filt("lowshelf",220);N.aBus.gain.value=4;N.aBus.connect(N.aV);
   N.scrD=grains(6,.0015,.006,.004);N.scrS=grains(6,.002,.008,.016);N.bank=scratchBank(false);N.bankSoft=scratchBank(true);setAsmr();
+  N.cV=gain(0,N.m);setChant();
   setOwn();
   // noise bed
   N.nV=gain(0,N.m);setNoise();
@@ -423,7 +466,7 @@ function draw(){
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("egg").style.transform=still?"":"scale("+(1+.09*s).toFixed(3)+")";
   if(!still)waves(now*.6);
-  $("cue").textContent=now<tuneEnd?tr("tuneCue"):(S.otype==="calm"&&S.ocean>0?(Math.cos(ph)>0?tr("in"):tr("out")):"");
+  $("cue").textContent=S.chant>0&&S.ctype==="chakra"&&N.ch?T[lang].chakras[N.chIdx||0]:now<tuneEnd?tr("tuneCue"):(S.otype==="calm"&&S.ocean>0?(Math.cos(ph)>0?tr("in"):tr("out")):"");
   const d=N.r1.frequency.value-N.l1.frequency.value;
   let st=tr("elapsed")+" "+fmt(now-startedAt);
   if(S.bin>0)st+=" · Δ "+d.toFixed(1)+" Hz – "+T[lang].bands[bandOf(d)]+(manual?" ("+tr("manual")+")":"");
@@ -444,14 +487,14 @@ function out(){
   for(const k of keys)$(k).value=S[k]??$(k).value;
   $("ntype").value=S.ntype;$("layer2").checked=!!S.layer2;$("timer").value=String(S.timer||0);
   const pct=v=>v>0?v+" %":tr("off");
-  $("oOcean").textContent=pct(S.ocean);$("oNature").textContent=pct(S.nature||0);$("oAsmr").textContent=pct(S.asmr||0);for(const k in SEL)$(k).value=S[k]||SEL[k];$("oRain").textContent=pct(S.rain);$("oPad").textContent=pct(S.pad);$("oBin").textContent=pct(S.bin);
+  $("oOcean").textContent=pct(S.ocean);$("oNature").textContent=pct(S.nature||0);$("oAsmr").textContent=pct(S.asmr||0);$("oChant").textContent=pct(S.chant||0);for(const k in SEL)$(k).value=S[k]||SEL[k];$("oRain").textContent=pct(S.rain);$("oPad").textContent=pct(S.pad);$("oBin").textContent=pct(S.bin);
   {const dv=+$("delta").value;$("oDelta").textContent=(Number.isInteger(dv*2)?dv.toFixed(1):dv.toFixed(2))+" Hz"}$("band").textContent=T[lang].bands[bandOf(+$("delta").value)];
   $("oCarrier").textContent=(+S.carrier).toFixed(Number.isInteger(+S.carrier)?0:1)+" Hz";$("oTuning").textContent=S.tuning>0?S.tuning+" "+tr("min"):tr("off");$("oBreath").textContent=S.breath;
 }
 function usePreset(id){
-  const p=P.find(x=>x.id===id);if(!p)return;cur=id;stages=p.st;manual=false;Object.assign(S,{nature:0,asmr:0},p.s);S.delta=p.st[0][1];
+  const p=P.find(x=>x.id===id);if(!p)return;cur=id;stages=p.st;manual=false;Object.assign(S,{nature:0,asmr:0,chant:0},p.s);S.delta=p.st[0][1];
   render();saved();
-  if(ctx){setNoise();setOcean();setRain();setNature();setAsmr();setOwn();schedDelta(Math.max(tuneEnd,ctx.currentTime));applyLevels();setTimer()}
+  if(ctx){setNoise();setOcean();setRain();setNature();setAsmr();setChant();setOwn();schedDelta(Math.max(tuneEnd,ctx.currentTime));applyLevels();setTimer()}
 }
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)usePreset(b.dataset.p)});
 $("lang").addEventListener("click",()=>{lang=lang==="da"?"en":"da";render();saved()});
@@ -466,6 +509,7 @@ $("otype").addEventListener("change",()=>{S.otype=$("otype").value;saved();setOc
 $("rtype").addEventListener("change",()=>{S.rtype=$("rtype").value;saved();setRain();applyLevels()});
 $("xtype").addEventListener("change",()=>{S.xtype=$("xtype").value;saved();setNature()});
 $("atype").addEventListener("change",()=>{S.atype=$("atype").value;saved();setAsmr()});
+$("ctype").addEventListener("change",()=>{S.ctype=$("ctype").value;saved();setChant()});
 $("omode").addEventListener("change",()=>{S.omode=$("omode").value;saved();setOwn()});
 $("ownfile").addEventListener("change",()=>{ownFile=$("ownfile").files[0]||null;if(ctx){N.own=null;setOwn()}else $("ownInfo").textContent=ownFile?tr("ownReady"):"";if(ownFile&&S.asmr<30){S.asmr=60;out();saved();applyLevels()}});
 $("ntype").addEventListener("change",()=>{S.ntype=$("ntype").value;saved();setNoise()});

@@ -1,5 +1,11 @@
 # Development status
 
+## 0.5.0 – choir and chants (2026-12-19)
+- New layer: formant-synthesised voices (several detuned voices through three "mouth" filters) in a generated 5.5 s stone-hall reverb.
+- Types: chakra journey (LAM 131 Hz → VAM → RAM → YAM → HAM → OM 220 Hz, 2 min each, then silence; the cue line shows the current chakra), monks OM, AUM with choir, choir AH, throat singing (bandpass sweeping the harmonics).
+- Consonants are suggested by the vowel opening up (L/Y from i, V from u, R from e, H with a breath of noise).
+- Preset 🕉 Chakra journey. Tested headless (t5/t6 + t3/t4 regression), no page errors.
+
 ## 0.4.2 – soft hair to compare (2026-12-19)
 - Owner: closer but "not there yet" (the old one sounded like "a man walking on dry leaves eating toast"; 0.4.1 is "hair-ish"). Added **Hair – soft and silky** next to **Hair – crisp scratching** for A/B: denser (3500–7000 clicks/s), more even and darker strand clicks, more silk between the strands, longer and slower motions (3.5–5.5 Hz), and a faint low fingertip touch on each forward motion.
 - **Tested in headless Chrome:** no errors. Waiting for the owner's comparison.

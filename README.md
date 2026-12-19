@@ -22,10 +22,12 @@ Or open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) a
 | 🚀 Eggstronaut | a long journey: alpha → theta → delta |
 | Scrambled | several layers, tones up front – mind melter |
 | Hen Nap | a 10-minute break |
+| 🕉 Chakra journey | monks and choir chant LAM, VAM, RAM, YAM, HAM and OM, two minutes each, ending in silence |
 | Under music | low ocean and a soft pad – for post-rock, no binaural |
 
 - **Cluck Tuning:** a warm drone to hum along with at the start (0–10 min), then the tones fade in.
 - **Breathing:** the egg swells and the waves roll in as you breathe in; pace adjustable (default 6 per minute).
+- **Choir and chants:** synthetic monks and choir in a stone hall – OM, AUM, AH, throat singing with overtones, or the chakra journey. Sing or hum along.
 - **Sleep timer:** fades everything out gently.
 - Danish and English; settings are remembered in your browser only.
 
@@ -36,10 +38,10 @@ Or open `index.html` in any modern browser (Windows, Linux, Mac, Android, iOS) a
 - Inspired by layered binaural meditation recordings; its own technique, sounds and names. Not affiliated with any trademark holder.
 
 ## Dansk
-**En meditativ lydapp, der laver al lyd live i browseren:** havbølger der ånder med dig, regn, brun/pink/hvid støj, en blød flade, en varm brummetone at starte med (Cluck Tuning) og binaurale toner, der glider roligt mellem tilstande. Ingen lydfiler, intet netværk, ingen konti, ingen telemetri. **Åbn den her: https://caffinatedchicken.github.io/CluckingSleep/** – eller åbn `index.html` og tryk på ægget. Stemning og ro – ikke medicin. Binaurale toner kræver hovedtelefoner.
+**En meditativ lydapp, der laver al lyd live i browseren:** havbølger der ånder med dig, regn, brun/pink/hvid støj, en blød flade, en varm brummetone at starte med (Cluck Tuning) binaurale toner, der glider roligt mellem tilstande, og et syntetisk munkekor (OM, AUM, AH, strubesang og en chakra-rejse LAM → OM). Ingen lydfiler, intet netværk, ingen konti, ingen telemetri. **Åbn den her: https://caffinatedchicken.github.io/CluckingSleep/** – eller åbn `index.html` og tryk på ægget. Stemning og ro – ikke medicin. Binaurale toner kræver hovedtelefoner.
 
 ## Keywords
-white noise, brown noise, pink noise, sleep sounds, ocean waves, rain sounds, thunder, fireplace, forest, binaural beats, meditation, ASMR, ambient soundscape, focus, tinnitus masking, free, open source, no ads, no tracking, offline.
+white noise, brown noise, pink noise, sleep sounds, ocean waves, rain sounds, thunder, fireplace, forest, binaural beats, meditation, ASMR, ambient soundscape, chanting, OM, chakra meditation, monks, choir, throat singing, focus, tinnitus masking, free, open source, no ads, no tracking, offline.
 
 ## Thanks
 Sound-engine ideas – two incommensurate swells with brighter crests, Poisson-timed droplets, sin²-windowed bird chirps with vibrato and a soft harmonic, multi-burst rolling thunder – were inspired by [Ambient Sound Mixer](https://github.com/unupunct/Ambient-Sound-Mixer) (MIT). Hen Zen's code is its own JavaScript implementation; no code was copied.
