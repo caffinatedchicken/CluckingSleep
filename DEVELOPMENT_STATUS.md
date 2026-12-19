@@ -1,5 +1,9 @@
 # Development status
 
+## 0.3.0 – ASMR close to the ear (2026-12-19 morning)
+- New layer **ASMR – close to the ear** with hair scratching (grain-textured strokes, 3.2–5.8 kHz, in groups of 2–5, owner's trigger), finger tapping (decaying wood-like tones + click), soft brush (pink-noise swishes crossing the head) and pencil writing. Placed with the browser's **HRTF 3D panner** 0.2–0.3 m from the head and moving during each stroke. Preset **Morning ASMR**. Mouth sounds deliberately not synthesised.
+- **Tested in headless Chrome:** all four ASMR types while playing, the new preset, everything else as before – no errors. Not yet listened to.
+
 ## 0.2.0 – better engine (2026-12-19)
 - Organic "drift" control signals (smoothed random, looped) replace sine LFOs for forest gusts, tunnel howl, fire flicker and castle wind.
 - Ocean: crest brightens with the swell (low-pass follows it); lapping/storm get an extra irregular swell; calm waves stay breath-synced.
