@@ -1,5 +1,9 @@
 # Development status
 
+## 0.4.2 – soft hair to compare (2026-12-19)
+- Owner: closer but "not there yet" (the old one sounded like "a man walking on dry leaves eating toast"; 0.4.1 is "hair-ish"). Added **Hair – soft and silky** next to **Hair – crisp scratching** for A/B: denser (3500–7000 clicks/s), more even and darker strand clicks, more silk between the strands, longer and slower motions (3.5–5.5 Hz), and a faint low fingertip touch on each forward motion.
+- **Tested in headless Chrome:** no errors. Waiting for the owner's comparison.
+
 ## 0.4.1 – hair scratching rebuilt (2026-12-19)
 - Owner: "scratching is not good enough" (rest good). Cause: it was shaped noise → sounded like hiss. Now: a bank of 48 pre-rendered finger motions, each a burst of hundreds of tiny sharp clicks (hair strands rubbing; Poisson density 900–2800/s, denser mid-motion, occasional louder strand) + a little "fur", high-passed; played as **back-and-forth scratches at 5–8 Hz**, the forward motion brighter than the return, with a 6 mm positional shift between directions. Single-ear clusters or bursts travelling over the head.
 - Checked repos the owner found: deep-asmr/DeepASMR – 3-day hackathon GAN on crawled YouTube audio, no licence, no hair category → nothing usable.
